@@ -302,8 +302,10 @@ int ofdm_dsp4_doubts(const ofdm_settings_t *s) {
     return s->doubt_cells && (s->follow || s->steady) && s->steady != 2 && !s->follow_fix && !s->rx_log;
 }
 
+/* rx_log (Tester Logs > Radio detail in the log) has no 16-bit images: the engine chosen wins, without the extra log.
+ * Before, it quietly ran the usual engine instead */
 int ofdm_dsp4_bits16(const ofdm_settings_t *s) {
-    return s->bits16 && s->follow && s->follow_fast && !s->steady && !s->follow_fix && !s->rx_log;
+    return s->bits16 && s->follow && s->follow_fast && !s->steady && !s->follow_fix;
 }
 
 int ofdm_dsp4_images(const ofdm_settings_t *s, const char **ap, const char **cp) {

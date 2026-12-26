@@ -28,6 +28,11 @@ Versions marked `-experimental` are test builds: fly them only where losing the 
   the old behaviour (the phone app up to 1.4.0, scripts that only read) now see status only**: they need to send QUIET 0
   after connecting. Older goggles builds ignore the packet, so a client that sends it works with both.
 
+### 16-bit engine with the extra log
+
+- **`DSP 16-bit (test)` runs again with `rx_log=1`** (*Radio detail in the log*). There is no 16-bit firmware with the extra
+  log, so the usual engine ran instead, and only the log said so. Now 16 bits win and the extra log stays off.
+
 ### Build tag
 
 - **Dev builds say which one they are**: at the top right of the channel list (`dev ca98954`) and in `open_ofdm.log`

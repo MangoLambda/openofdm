@@ -177,7 +177,7 @@ The switches openOFDM testers need, on one page: in the channel list's side menu
 | Row | Default | Where it is kept | What it does | From when |
 |---|---|---|---|---|
 | **Record Logs** | Off | `dev.conf` `log_rec` | At every start of a channel, the goggles' whole live log to the SD card (`OpenOFDM/logs`), or `data/open_ofdm/logs` without a card | Next channel |
-| **Radio detail in the log** | Off | `dev.conf` `rx_log` | The radio chip's gain, levels and weights in the log (loads the radio firmware with the extra log) | Next channel |
+| **Radio detail in the log** | Off | `dev.conf` `rx_log` | The radio chip's gain, levels and weights in the log (loads the radio firmware with the extra log). Not with *DSP 16-bit*, which has none | Next channel |
 | **Logs in race modes** | Off | setting `race_log` | See Advanced above | Next channel |
 | **Goggles health log** | On | `dev.conf` `health_log` | A row of battery, temperatures, fan, CPU and memory in `health.csv` every 30 s | Within 30 s |
 | **IQ server on Wi-Fi** | Off | `dev.conf` `iq_net` | The IQ stream server (logs, status, log pulls) also on Wi-Fi, not only on USB and adb | Next channel |

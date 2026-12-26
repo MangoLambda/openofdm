@@ -77,7 +77,7 @@ int main(void) {
     s = with("engine=DSP 16-bit (test)\nbroken=Hide (cells)\n"); CHECK(ofdm_dsp4_bits16(&s) && ofdm_dsp4_doubts(&s));
     s = both("", "engine=DSP 16-bit (test)\n"); CHECK(ofdm_dsp4_bits16(&s));
     s = both("engine=DSP 16-bit (test)\n", "weights=Steadier\n"); CHECK(s.bits16 && !ofdm_dsp4_bits16(&s));
-    s = both("engine=DSP 16-bit (test)\n", "rx_log=1\n"); CHECK(s.bits16 && !ofdm_dsp4_bits16(&s));
+    s = both("engine=DSP 16-bit (test)\n", "rx_log=1\n"); CHECK(s.bits16 && ofdm_dsp4_bits16(&s));      /* 16 bits win over the extra log */
     s = both("engine=DSP 16-bit (test)\n", "engine=DSP (recommended)\n"); CHECK(!s.bits16);
 #else
     CHECK(!ofdm_dsp4_bits16(&s));       /* the N3 has no such images */

@@ -25,7 +25,7 @@ jobs:
   build:
     needs: tag
     if: github.ref_type != 'tag'
-    uses: tinkerglass-org/tinkerglass/.github/workflows/mod-build.yaml@52e7838fc148bb2c7fbd013d814714e139453078
+    uses: tinkerglass-org/tinkerglass/.github/workflows/mod-build.yaml@f42ea8670afaf4c8f49b584ff5406ca27c89890d
     with:
       assets-artifact: build-tag
   release:
