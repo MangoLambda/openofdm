@@ -725,7 +725,8 @@ int main(int argc, char **argv) {
     }
     if (argc > 1 && !strcmp(argv[1], "--settings")) return settings_alone(&env);
     const int iq_menu = argc > 1 && !strcmp(argv[1], "--iq-menu");
-    if (iq_menu) g_iq = 1;
+    g_iq_net = argc > 1 && !strcmp(argv[1], "--iq-capture");   /* the website opens the stream's list, */
+    g_iq = iq_menu || g_iq_net || (argc > 1 && !strcmp(argv[1], "--iq"));       /* or the recorder's, without the page IQ */
     int straight = argc > 1 && !strcmp(argv[1], "--last");     /* the last channel, without the list */
     const int next_test = argc > 1 && !strcmp(argv[1], "--next-test"), restart_tests = argc > 1 && !strcmp(argv[1], "--restart-tests");
     char analog_dir[TGC_PATH_MAX];
