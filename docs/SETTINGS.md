@@ -43,7 +43,7 @@ setting that belongs to one engine only is shown with that engine. A hidden sett
 | **RF Band** | `Auto` | `Wide` for 720p60, 540p90, 1080p30; `Narrow` for 540p60 (`E3T` only). `DSP` always receives `Wide` | Wide flown |
 | **Early display** | On | Hands the picture over before its last rows are written | Flown |
 | **Panel at camera rate** | On | Runs the panel at 60 Hz in step with the camera instead of 100 Hz: about 6 ms less latency. The panel goes black for a moment when it changes | Flown |
-| **Panel follows the camera** | Off | With *Panel at camera rate*: the panel's clock follows the camera, so the latency does not creep up (0.4 ms a minute). Goggles 3 only | Bench, 55 minutes |
+| **Panel follows the camera** | On | With *Panel at camera rate*: the panel's clock follows the camera, so the latency does not creep up (0.4 ms a minute). Goggles 3 only | Bench, 55 minutes |
 | **Manual display resync** (Goggles 3) | Off | Enables a deliberate hold and release over live video to realign the display on the ground | Host tests only |
 | **Show sync offset** (Goggles 3) | Off | Shows the signed difference between the panel refresh and its target over live video | Host tests only |
 | **Set the panel first** | Off | With *Panel at camera rate*: lets a recording wait until the panel is set | Simulated |

@@ -125,8 +125,8 @@ int main(void) {
     s = with("engine=DSP ultra\nrace_log=1\n");          CHECK(s.race_log && !ofdm_race_quiet(&s));
     s = both("engine=DSP race\n", "race_log=1\n");      CHECK(!ofdm_race_quiet(&s));
     s = with("engine=DSP (recommended)\nrace_log=0\n");  CHECK(!ofdm_race_quiet(&s));
-    /* the panel's clock follows the camera (menu): off by default, the menu's alone */
-    CHECK(!with("").panel_follow && with("panel_follow=1\n").panel_follow && !with("panel_follow=0\n").panel_follow);
+    /* the panel's clock follows the camera (menu): on by default, the menu's alone */
+    CHECK(with("").panel_follow && with("panel_follow=1\n").panel_follow && !with("panel_follow=0\n").panel_follow);
     CHECK(!both("panel_follow=0\n", "panel_follow=1\n").panel_follow && both("panel_follow=1\n", "panel_follow=0\n").panel_follow);   /* the menu's alone */
     s = both("testmode=1\n", "");           CHECK(!s.testmode);
     /* the raw switches of before, in dev.conf: they replace the default Faster */

@@ -28,9 +28,15 @@ Versions marked `-experimental` are test builds: fly them only where losing the 
   the old behaviour (the phone app up to 1.4.0, scripts that only read) now see status only**: they need to send QUIET 0
   after connecting. Older goggles builds ignore the packet, so a client that sends it works with both.
 
+### Build tag
+
+- **Dev builds say which one they are**: at the top right of the channel list (`dev ca98954`) and in `open_ofdm.log`
+  (`open_ofdm: build ...`). Builds from GitHub have it by themselves; before a build of your own run `tools/build-tag.sh`.
+  A release shows none.
+
 ### Panel follows the camera (koorya)
 
-- **The panel's clock can follow the camera**: new setting *Panel follows the camera* (Advanced, off by default, Goggles 3).
+- **The panel's clock can follow the camera**: new setting *Panel follows the camera* (Advanced, on by default, Goggles 3).
   With *Panel at camera rate* the panel was set a few millionths too slow and nothing corrected it: the delay crept by 0.41 ms
   a minute, and after about 35 minutes pictures were repeated and skipped for 2.3 minutes. Now the panel's pixel clock is
   moved by up to 250 millionths while it runs, without a black picture, and gets its own rate back at the end, for DJI's

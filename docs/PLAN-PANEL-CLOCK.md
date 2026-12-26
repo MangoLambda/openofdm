@@ -1,7 +1,7 @@
 # Plan: the panel's clock follows the camera
 
 Status 2026-12-25, branch `panel-clock-follow`: steps A to D are done. E: 55 minutes on Goggles 3 by the goggles' log, no creep;
-the measurement with a camera, the recorder and the front camera are open. Written by koorya; on by default in koorya's fork, off here. `panel_follow` is a setting of the menu since, not of `dev.conf` as written below.
+the measurement with a camera, the recorder and the front camera are open. Written by koorya; on by default (first only in koorya's fork). `panel_follow` is a setting of the menu since, not of `dev.conf` as written below.
 
 ## The problem
 

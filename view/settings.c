@@ -109,7 +109,7 @@ void ofdm_settings_read(const char *path, ofdm_settings_t *s) {
     s->panel_rows = 0;
     s->match_first = 0;
     s->panel_90 = 0;
-    s->panel_follow = 0; /* the menu's slow follow; pll_lock owns media0_pll while it is on */
+    s->panel_follow = 1; /* the menu's slow follow; pll_lock owns media0_pll while it is on */
     s->video_mode = 0;
     s->lost = 1;        /* with Warnings */
     s->hold = HOLD_DEFAULT_S;

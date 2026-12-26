@@ -208,8 +208,16 @@ static void draw_cell(tg_ui *ui, const view_t *v, const ch_row_t rows[NUM_CH], i
 }
 
 static void draw(tg_ui *ui, const view_t *v, const ch_row_t rows[NUM_CH]) {
-    char s[96];
+    char s[160];
     snprintf(s, sizeof s, "%s  \xc2\xb7  Gain %d dB", strcmp(v->band, "wide") == 0 ? "Wide band" : strcmp(v->band, "narrow") == 0 ? "Narrow band, 540p60" : "Band automatic", v->gain);
+    static char tag[48], *tagp;
+    if (!tagp) { ofdm_build_tag(tag, sizeof tag); tagp = tag; }
+    if (tag[0]) {                                           /* not a release: which build, where the title leaves room */
+        char t[160];
+        snprintf(t, sizeof t, "%s  \xc2\xb7  %s", tag, s);
+        const int two = kit_w(ui, TG_FONT_TITLE, "IQ recorder") + 60 + kit_w(ui, TG_FONT_BODY, t) <= K_W;
+        snprintf(s, sizeof s, "%s", two ? t : tag);
+    }
     kit_page(ui, g_iq_net ? "IQ stream" : g_iq ? "IQ recorder" : "OpenOFDM", s);
 
     /* the side list: the band in view stays marked while the grid has the keys; a rule above the pages that are no band */

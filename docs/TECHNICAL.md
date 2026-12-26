@@ -227,7 +227,7 @@ in flight.
 
 <img src="media/results/panel-follow.png" alt="Delay from USB to the panel's refresh over time, from the goggles' log (koorya): without it 3.8 to 18.4 ms in 36 minutes, then a slip; with it 3.6 ms for 55 minutes" width="720">
 
-**How it follows** (setting *Panel follows the camera*, `panel_follow`, off by default; from the Analog mod). Bench tested on one Goggles 3 (2026-12-25, 55 minutes: from USB to the panel's refresh 3.6 to 3.8 ms all the time and one repeated picture; without it 0.41 ms more every minute, up to 18.4 ms, then a slip), not flown.
+**How it follows** (setting *Panel follows the camera*, `panel_follow`, on by default since 0.2.4, before off; from the Analog mod). Bench tested on one Goggles 3 (2026-12-25, 55 minutes: from USB to the panel's refresh 3.6 to 3.8 ms all the time and one repeated picture; without it 0.41 ms more every minute, up to 18.4 ms, then a slip), not flown.
 The pixel clock is `media0_pll / 10`, and the 24-bit fraction of that PLL can be written while it runs. Every 50 ms
 `gl_follow()` says how much faster or slower the clock has to be: the difference between the panel's timing and the camera's
 rate, a slowly learnt rest, and a pull that takes the sync to where it is wanted. At most 250 millionths from the clock's own

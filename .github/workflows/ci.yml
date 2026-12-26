@@ -8,9 +8,26 @@ on:
 permissions:
   contents: read
 jobs:
+  # the build tag in the goggles' menu and log (tools/build-tag.sh); a release has none
+  tag:
+    if: github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          NAME: ${{ github.event.number && format('pr{0}', github.event.number) || github.ref_name }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: printf '%.20s %.7s\n' "$NAME" "$SHA" | tee tag.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: build-tag
+          path: tag.txt
+          if-no-files-found: error
   build:
+    needs: tag
     if: github.ref_type != 'tag'
     uses: tinkerglass-org/tinkerglass/.github/workflows/mod-build.yaml@52e7838fc148bb2c7fbd013d814714e139453078
+    with:
+      assets-artifact: build-tag
   release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     permissions:

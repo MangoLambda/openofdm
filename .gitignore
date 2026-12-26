@@ -6,6 +6,7 @@ build/
 .cache/
 .svelte-kit/
 __pycache__/
+assets/tag.txt
 *.pyc
 *.o
 *.so

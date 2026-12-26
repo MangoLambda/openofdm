@@ -30,6 +30,8 @@ static inline void ofdm_log_session(FILE *out, time_t now) {
         fclose(f);
     }
     fprintf(out, "\n==== open_ofdm version=%s utc=%s\n", version, ofdm_utc(utc, now));
+    /* a line of its own: programs read the one above */
+    if (ofdm_build_tag(line, 48)[0]) fprintf(out, "open_ofdm: build %s\n", line);
 }
 
 /* The goggles' wall clock at the start of each attempt, including a radio restart during reception. */

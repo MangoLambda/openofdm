@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /* cc -std=gnu11 -Iview -Igen -I../../device/sdk test/session_log_test.c -o t && ./t */
 #include <assert.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #include "session_log.h"
 
@@ -37,6 +38,25 @@ int main(void) {
     check("flat.index", "0.2.4-rc.1");
     check("index", NULL);
     check(NULL, NULL);
+    /* the build tag: none in a release, else a line of its own, only its first line */
+    char p[256], tag[48];
+    assert(!ofdm_build_tag(tag, sizeof tag)[0]);
+    const char *sub[] = { "mods", "mods/open_ofdm", "mods/open_ofdm/assets" };
+    for (int i = 0; i < 3; i++) { snprintf(p, sizeof p, "%s/%s", dir, sub[i]); assert(!mkdir(p, 0700)); }
+    snprintf(p, sizeof p, "%s/mods/open_ofdm/assets/tag.txt", dir);
+    FILE *f = fopen(p, "w");
+    assert(f && fputs("dev ca98954\nmore\n", f) >= 0 && !fclose(f));
+    assert(!strcmp(ofdm_build_tag(tag, sizeof tag), "dev ca98954"));
+    f = tmpfile();
+    assert(f);
+    ofdm_log_session(f, 1704067199);
+    rewind(f);
+    char l[256];
+    for (int i = 0; i < 3; i++) assert(fgets(l, sizeof l, f));
+    assert(!strcmp(l, "open_ofdm: build dev ca98954\n"));
+    fclose(f);
+    assert(!unlink(p));
+    for (int i = 2; i >= 0; i--) { snprintf(p, sizeof p, "%s/%s", dir, sub[i]); assert(!rmdir(p)); }
     assert(!strcmp(ofdm_utc(utc, -1), "unknown"));
     assert(!strcmp(ofdm_utc(utc, 12), "unknown"));
     assert(!rmdir(dir));

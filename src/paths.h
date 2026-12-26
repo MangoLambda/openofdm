@@ -24,6 +24,19 @@ static inline const char *ofdm_file(char *out, size_t n, const char *rel)
     return out;
 }
 
+/* Which build this is, e.g. "dev ca98954": assets/tag.txt, written by tools/build-tag.sh and by GitHub's build of a branch
+ * or pull request. Empty in a release, which has its version */
+static inline const char *ofdm_build_tag(char *out, size_t n)
+{
+    char p[512];
+    size_t r = 0;
+    FILE *f = fopen(ofdm_file(p, sizeof p, "assets/tag.txt"), "re");
+    if (f) { r = fread(out, 1, n - 1, f); fclose(f); }
+    out[r] = 0;
+    for (size_t i = 0; i < r; i++) if (out[i] < ' ' || out[i] > '~') { out[i] = 0; break; }
+    return out;
+}
+
 /* The receiver's program */
 static inline const char *ofdm_view_bin(char *out, size_t n)
 {
