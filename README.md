@@ -3,29 +3,30 @@
 **Watch HDZero-compatible digital video on your DJI goggles, with their own radio. No extra receiver, no soldering.**
 
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/6zQ3ApQqKN)
-![Status](https://img.shields.io/badge/status-experimental-orange)
 
-**[▶ Watch the demo on Reddit](https://www.reddit.com/r/fpv/comments/1yqj844/dji_g3_hdzero_mod_v022_11ms_latency_in_the/)** (v0.2.2)
+### [▶ Install from your browser: openofdm.org](https://openofdm.org)
 
-OpenOFDM is a mod for [tinkerglass](https://github.com/tinkerglass-org/tinkerglass), a free mod platform for DJI goggles that you install from your browser.
+[Recordings to MP4](https://openofdm.org/recordings) · [Flight log](https://openofdm.org/logs) · [Settings](https://openofdm.org/settings) · [Radio](https://openofdm.org/lab) · [Help](https://openofdm.org/help)
+
+It runs in your browser and uploads none of your files. No goggles? **Try the demo**, or [watch a video](https://www.reddit.com/comments/1yqj844/) (v0.2.2).
 
 > [!CAUTION]
-> **Experimental. Do not rely on it for flying.** The picture can break up, freeze or disappear at any time. There is no known way to reflash Goggles 3 if something goes badly wrong. No warranty.
+> **Experimental. You may lose your drone.** The picture can break up, freeze or disappear at any time. There is no known way to reflash Goggles 3 if something goes badly wrong. No warranty.
 
 ## Features
 
 - **Low latency:** just milliseconds behind an HDZero Goggle 2, [measured side by side](docs/RESULTS.md).
-- **All 4 antennas** of the Goggles 3 work together for a steadier picture.
-- **720p60 and 540p90**, 4:3 and 16:9 cameras. 540p60 and 1080p30 are there too, but hardly tested.
-- **Channel scan** over Raceband, E1, F1, F2, F4 and L4 to L8. Your last channel opens by itself.
+- **Four antennas at once** for a steadier picture. The Goggles 3 have six: [choose yours](#whats-new-in-v024). ★
+- **720p60 and 540p90**, 4:3 and 16:9 cameras. 540p60 and 1080p30 are hardly tested.
+- **Channel scan.** Your last channel opens by itself.
 - **Lossless 60 fps recording**, started with the button or [a switch on your radio](docs/SETTINGS.md#record-with-a-switch-on-your-radio).
-- **Watch your flights and [export them as MP4](#record-and-get-an-mp4)** in the goggles, no computer needed. ★
+- **Watch your flights and [export them as MP4](#record-and-get-an-mp4)** in the goggles. ★
 - **Your OSD, your way:** size, position, brightness, and hide what you do not need. ★
 - **Picture looks:** Natural, Vivid, Night, Sun or your own colours. ★
-- **Signal lost?** The last picture stays while it searches, and small glitches are hidden.
-- **Easy way back:** BACK returns to DJI's radio, so your O4 quads keep working.
+- **Signal lost?** The last picture stays while it searches.
+- **Easy way back:** BACK returns to DJI's radio for your O4 quads.
 
-★ Goggles 3, new in v0.2.4 (picture looks and OSD also on the N3). [What's new](#whats-new-in-v024)
+★ New in v0.2.4. On the Goggles N3 only the picture looks and the OSD.
 
 | | |
 |---|---|
@@ -35,62 +36,57 @@ OpenOFDM is a mod for [tinkerglass](https://github.com/tinkerglass-org/tinkergla
 ## What you need
 
 - **DJI Goggles 3** on firmware **01.00.1600**, or **Goggles N3** on **01.00.0900** ([very early, see below](#goggles-n3)). Other firmware does not work: do not update or downgrade for this mod.
-- **An HDZero VTX.** 720p60 is tested most. Channels L1 to L3 are too low for the goggles' radio.
-- **A computer** with Chrome, Edge or Brave and a USB cable, only to install.
+- **An HDZero VTX** on Raceband, E1, F1, F2, F4 or L4 to L8. 720p60 is tested most.
+- **To install:** a USB data cable and Chrome, Edge or Brave on a computer, or Chrome on Android. Windows needs [a driver once](https://openofdm.org/help#windows-driver).
 
 ## Install
 
-For the Goggles 3. Read tinkerglass' [safety notes](https://github.com/tinkerglass-org/tinkerglass/blob/main/docs/safety.md) first.
+OpenOFDM runs on [tinkerglass](https://github.com/tinkerglass-org/tinkerglass), a free mod platform. Read its [safety notes](https://github.com/tinkerglass-org/tinkerglass/blob/main/docs/safety.md) first.
 
-1. Open <https://dev.tinkerglass.org/app/>, connect the goggles by USB and install tinkerglass.
-2. Turn on **More → Developer mode** and tick **Show and install untrusted mods** (*untrusted*: not reviewed by tinkerglass yet).
-3. Under **Mods** find **OpenOFDM** from fpvdangy, pick the newest version and install. **Try** keeps it only until the next restart.
-4. On the goggles: **Apps → OpenOFDM**, then pick your channel or **Scan**.
+1. Open **[openofdm.org/install](https://openofdm.org/install)** and connect the goggles by USB.
+2. Choose a version. The page installs tinkerglass and OpenOFDM together. **Try the mod in RAM** (Goggles 3) lasts until the next restart.
+3. If the page shows **Start automatically**, press it, or a restart takes the mod off the menu.
+4. Unplug. On the goggles open **Apps → OpenOFDM**, then pick your channel or **Scan**.
 
-**Update:** install the newer version the same way. **Remove:** untick OpenOFDM under **Mods → Add or remove mods**. More ways, Windows driver and troubleshooting: [docs/INSTALL.md](docs/INSTALL.md)
+**Update or remove:** on the same page. Do not update from tinkerglass.org: its 0.4.0 has no OpenOFDM and removes it.
+
+**Second way:** <https://dev.tinkerglass.org/app/> with *untrusted mods* on (not reviewed by tinkerglass yet). [Steps and troubleshooting](docs/INSTALL.md)
 
 ## Use
 
 - **UP / DOWN** changes the channel, **BACK** leaves.
-- **Push right** while watching to change brightness and colours (v0.2.4).
-- **Settings:** More → tinkerglass → Mods → OpenOFDM. The defaults are the ones that flew best. For 540p60 set **Engine** to `E3T`. [All settings](docs/SETTINGS.md)
+- **Push right** while watching to change brightness and colours.
+- **Settings:** Apps → OpenOFDM → Settings. For 540p60 set **Radio → Engine** to `E3T`. [All settings](docs/SETTINGS.md)
 
 ## Record and get an MP4
 
-Press **Record** while you watch (**OK** on the N3). The flight is saved to the SD card without loss, about 620 MB a minute: use a fast card.
+Press **Record** while you watch (**OK** on the N3). It takes about 620 MB a minute: use a fast SD card. Three ways to an MP4 with your OSD:
 
-**On the Goggles 3 (v0.2.4):**
-
-1. Unplug the USB cable, or the computer keeps the SD card.
-2. Open **Apps → OpenOFDM → Recordings**. **OK** plays the marked flight.
-3. Press **right**, choose **Export MP4** and keep the goggles on. It takes about twice as long as the flight.
-4. The MP4 is on the card in the folder `OpenOFDM`, with your OSD in it.
-
-<img src="docs/media/readme/export.jpg" alt="An export at 58 percent" width="560">
-
-**On a computer** (v0.2.3, Goggles N3 or many files at once): `python3 tools/cells2video.py` turns a whole card into MP4s. [How to](tools/README.md#cells2videopy-lossless-recordings-to-mp4-the-easy-way)
+- **In the browser:** open the card's folder `OpenOFDM` on the [Recordings page](https://openofdm.org/recordings).
+- **On the Goggles 3:** unplug USB, open **Apps → OpenOFDM → Recordings**, press **right** and choose **Export MP4**. It takes about twice as long as the flight. **OK** plays a flight.
+- **A whole card at once:** `python3 tools/cells2video.py`. [How to](tools/README.md#cells2videopy-lossless-recordings-to-mp4-the-easy-way)
 
 ## Goggles N3
 
-**Extremely experimental, for testers who send logs.** It flies in tests, but the picture glitches, range is shorter than on the Goggles 3, and it can freeze or need a reboot. Not there yet: the Recordings page and DJI's camera view. Lossless recording is hardly tested: if it stutters, set **Recording** to DJI 30 fps.
-
-Each release has an N3 zip (`tinkerglass-mod-zv300.zip`). Install and details: [docs/N3.md](docs/N3.md), [docs/BUILD-N3.md](docs/BUILD-N3.md)
+**Extremely experimental, for testers who send logs.** The picture glitches, range is shorter than on the Goggles 3, and it can freeze or need a reboot. No Recordings page and no DJI camera view yet. The website installs it too. [Details](docs/N3.md) · [Build it](docs/BUILD-N3.md)
 
 ## What's new in v0.2.4
 
-*In testing on the `dev` branch. The catalog still has v0.2.3. [Try it now](docs/INSTALL.md#c-try-the-dev-branch)*
+*In testing on the `dev` branch. The catalog still has v0.2.3. To try it, choose **dev** on the website (may be older than this list) or [build it](docs/INSTALL.md#c-try-the-dev-branch).*
 
-- **New menu** with Recordings, OSD and Picture pages.
-- **From OpenOFDM to Analog** without a restart. The other way came with v0.2.3.
-- **Native (1:1) picture** now keeps the low latency.
+- **New pages:** Recordings, OSD, Picture, and all settings in tabs.
+- **Choose your antennas** (Goggles 3, DSP engine): left and right, fold-out or forehead, with a picture. Range not compared yet. Set **Settings → More → Advanced settings** to `Advanced`, then open **Radio → Antennas**.
+- **No more WEAK SIGNAL** over the picture.
+- **From OpenOFDM to Analog** without a restart.
+- **Panel follows the camera** (Goggles 3), so the delay does not grow. Bench tested, not flown.
 - **Goggles N3:** finds a weak signal again after a loss.
-- **To try out:** DSP 16-bit engine, *Panel follows the camera* against creeping latency, and an IQ recorder.
+- **For testers**, with Advanced settings only: IQ recorder (Goggles 3), IQ stream, engines 16-bit, race and ultra.
 
-v0.2.3 brought +15 dB reception on the Goggles 3. All changes: [CHANGELOG.md](CHANGELOG.md)
+All changes: [CHANGELOG.md](CHANGELOG.md)
 
 ## Help and docs
 
-- **Help:** ask on [Discord](https://discord.gg/6zQ3ApQqKN) with your firmware, VTX, camera, video mode, channel and the log (**Home → OpenOFDM log**; look through it before you post it).
+- **Help:** the [website](https://openofdm.org/help), or [Discord](https://discord.gg/6zQ3ApQqKN) with your firmware, VTX, camera, video mode, channel and the log (**More → tinkerglass → Logs → OpenOFDM**; read it before you post it).
 - **Guides:** [Install](docs/INSTALL.md) · [Settings](docs/SETTINGS.md) · [Help testing](docs/TESTING.md) · [Results](docs/RESULTS.md)
 - **Developers:** [How it works](docs/TECHNICAL.md) · [Tools](tools/README.md) · [tinkerglass catalog](docs/TINKERGLASS.md) · [AI agents](AGENTS.md)
 

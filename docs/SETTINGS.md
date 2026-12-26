@@ -1,74 +1,78 @@
 # Settings
 
-![The mod's page on the goggles](media/readme/mod-page.png)
+![The page Settings, tab Radio](media/readme/settings-simple.png)
 
-![Settings: Advanced](media/readme/settings-advanced.png)
+All settings are on one page with tabs. **Apps → OpenOFDM → Settings** opens it.
 
-![What do these do? on the goggles](media/readme/what-do-these-do.png)
-
-![Channel list with Picture, OSD and Recordings](media/readme/channels.png)
+With the goggles on a USB cable you can also change them in the browser: <https://openofdm.org/settings>. Nothing is uploaded.
 
 The released defaults are the ones that flew best here. "Flown" means a few flights by one pilot with one pair of Goggles 3.
 
-**Goggles N3:** **Engine → DSP** (the default) is the 4-antenna DSP engine under this mod's own radio firmware, with known open faults ([README](N3.md)), **Recording → Lossless** is not tested (the CPU is 91-96 % busy already), and tests are chosen in `OPENOFDM/test.txt` ([BUILD-N3.md](BUILD-N3.md)).
-The goggles do not show a mod's help texts: **What do these do?** on the mod's page explains the main settings there.
+**Goggles N3:** **Engine → DSP** (the default) is the 4-antenna DSP engine under this mod's own radio firmware, with known open faults ([README](N3.md)), **Record → Lossless** is not tested (the CPU is 91-96 % busy already), and tests are chosen in `OPENOFDM/test.txt` ([BUILD-N3.md](BUILD-N3.md)).
 
 ## The page Settings
 
-All settings are on one page with tabs: **Picture, Radio, OSD & HUD, Recording, Display, More**. It opens from **Settings** in
-the channel list's side menu and on the mod's page (tinkerglass > Mods > OpenOFDM). Left and right change the tab, OK or
-down go into its rows, left and right change a value there, BACK goes back to the tabs. Beside the row stands what it does and
-its default. A change is stored after a moment, or when you leave the row.
+The tabs are **Picture, Radio, OSD & HUD, Recording, Display, More**. The page opens from **Settings** in the channel list
+(below the bands) and on the mod's page (**More → tinkerglass → Mods → OpenOFDM**). LEFT and RIGHT change the tab. OK or
+DOWN go into its rows. There LEFT and RIGHT change a value, and BACK goes back to the tabs. Beside the row stands what it
+does and its default. A change is stored after a moment, or when you leave the row.
 
-**More > Advanced settings** (on the mod's page: **Detail**):
+**More → Advanced settings** (on the mod's page it is called **Detail**):
 
 - `Simple` (default): the main settings.
-- `Advanced`: the rest too, the test engines `DSP 16-bit`, `DSP race` and `DSP ultra` under *Engine*, the tab **Display**, and under **More** the pages *Tester Logs* and *IQ*. A setting that belongs to one
+- `Advanced`: the rest too, the test engines `DSP 16-bit`, `DSP race` and `DSP ultra` under **Engine**, the tab **Display**, and under **More** the pages **Tester Logs** and **IQ**. A setting that belongs to one
   engine only is shown with that engine.
-- `Full list`: as `Advanced`, and the mod's page in tinkerglass has every setting in one list again.
+- `Full list`: as `Advanced`, and the mod's page in tinkerglass has every setting in one list again. Some have another name there: the names in brackets below.
 
 A hidden setting keeps its value.
 
+![The mod's page in tinkerglass](media/readme/mod-page.png)
+
 ## Simple
 
-| Setting | Default | What it does | Tested |
-|---|---|---|---|
-| **Advanced settings** | `Simple` | See above | – |
-| **Engine** | `DSP (recommended)` | `DSP` (by earlynerd): in the radio chip, all 4 antennas, weights that follow, faster; just milliseconds behind the HDZero goggles, the cleanest picture in our flights, wide band only. `DSP 16-bit (test)`: the same engine with 16-bit instead of 8-bit samples from every antenna, flown once for 2 minutes, Goggles 3 only (the N3 uses the usual one). `DSP race` (by Spacebug, test, Goggles 3 only): `DSP` with smaller chunks from the radio and tighter display timing, on the bench 0.9 and 2.4 ms faster at the first change than `DSP`. `E3T` (by yi5): in the goggles' main processor, about 10 ms more and more glitches; needed for 540p60 (narrow band). Used the next time a channel is opened. (Raw samples to the SD card: **IQ recorder** in the menu, [TESTING.md](TESTING.md#iq-recorder)) | DSP and E3T flown |
-| **Recording** | `Lossless (60 fps)` | What the Record button and the radio switch start. `Off`: nothing. `DJI (30 fps)`: the goggles' own recorder, small files. `Lossless (60 fps)`: every received picture as it is, 620 MB a minute (540p90: all 90 a second, about 550 MB), folder `OpenOFDM`; [`tools/cells2video.py`](../tools/README.md#cells2videopy-lossless-recordings-to-mp4-the-easy-way) makes videos of it. `Both`: the two side by side; DJI's recording often breaks up then | DJI flown, Lossless on the computer |
-| **Start recording** | `Switch or button` | The Record button, and the sign `&0`..`&9` of the flight controller's OSD (Betaflight: AUX value, see [below](#record-with-a-switch-on-your-radio)), always. A switch that is already on when the channel opens starts the recording too. `Automatic`: also starts once by itself at the first picture of each opening; the button or the switch stop it | Switch flown |
-| **Resume last channel** | On | Opens the channel last watched once after power-on, with either engine. If the radio is not ready yet for `DSP` (`IPC not ready` in the log), it is opened again after 5 s, twice at most | Flown with `E3T` |
-| **OSD** | On | The flight controller's MSP DisplayPort OSD | Flown |
-| **HUD** | `Center` | Antenna, channel, signal, mode, battery | Flown |
-| **On signal loss** | `Last picture 8 s` | When the picture is lost, the last one stays on the screen with SIGNAL LOST and the seconds since it in the HUD, while the receiver searches behind it; a new picture simply goes on. Only after the time chosen does the search page come (channel, RADIO -> SIGNAL -> LOCK -> PICTURE). `Search page at once`: as before, the search page after 1.5 s. `Last picture always`: it never comes by itself | Not flown yet |
-| **Video mode** | `Auto` | `Auto`: the mode the VTX names. `720p60`, `1080p30`, `540p90`: decoded so even before the VTX names it; if it names another, that one counts. `540p90` also runs the panel at 90 Hz (Goggles 3; the N3's LCD stays at 60 Hz). 540p90 needs a 90 fps VTX and camera | 540p90 flown by testers; 1080p30 simulated |
-| **Picture** | `16:9 Fullscreen` | Fill the screen, show the original pixels with `Native (1:1)`, or preserve the picture proportions with `Camera aspect ratio` | 16:9 flown |
-| **Picture look** | `Natural` | Brightness, contrast and colour: `Natural` as received (Goggles N3: less colour, open shadows), `Vivid`, `Night`, `Sun`, or `Custom` with values of your own ([below](#picture-look)) | The page on a Goggles 3; the bar over a live picture not yet |
+| Tab | Setting | Default | What it does | Tested |
+|---|---|---|---|---|
+| More | **Advanced settings** (Detail) | `Simple` | See above | |
+| Radio | **Engine** | `DSP (recommended)` | `DSP` (by earlynerd): in the radio chip, all 4 antennas, weights that follow, faster; just milliseconds behind the HDZero goggles, the cleanest picture in our flights, wide band only. `DSP 16-bit (test)`: the same engine with 16-bit instead of 8-bit samples from every antenna, flown once for 2 minutes, Goggles 3 only (the N3 uses the usual one). `DSP race` (by Spacebug, test, Goggles 3 only): `DSP` with smaller chunks from the radio and tighter display timing, on the bench 0.9 and 2.4 ms faster at the first change than `DSP`. `DSP ultra` (test, Goggles 3 only): as race, with smaller chunks again. The three tests are shown with Advanced settings only. `E3T` (by yi5): in the goggles' main processor, about 10 ms more and more glitches; needed for 540p60 (narrow band). Used the next time a channel is opened. (Raw samples to the SD card: **More → IQ**, [TESTING.md](TESTING.md#iq-recorder)) | DSP and E3T flown |
+| Radio | **Video mode** | `Auto` | `Auto`: the mode the VTX names. `720p60`, `1080p30`, `540p90`: decoded so even before the VTX names it; if it names another, that one counts. `540p90` also runs the panel at 90 Hz (Goggles 3; the N3's LCD stays at 60 Hz). 540p90 needs a 90 fps VTX and camera | 540p90 flown by testers; 1080p30 simulated |
+| Radio | **On signal loss** | `Last picture 8 s` | When the picture is lost, the last one stays on the screen with SIGNAL LOST and the seconds since it in the HUD, while the receiver searches behind it; a new picture simply goes on. Only after the time chosen does the search page come (channel, RADIO -> SIGNAL -> LOCK -> PICTURE). `Search page at once`: as before, the search page after 1.5 s. `Last picture always`: it never comes by itself | Not flown yet |
+| Radio | **Resume last channel** | On | Opens the channel last watched once after power-on, with either engine. If the radio is not ready yet for `DSP` (`IPC not ready` in the log), it is opened again after 5 s, twice at most | Flown with `E3T` |
+| Picture | **Look** (Picture look) | `Natural` | Brightness, contrast and colour: `Natural` as received (Goggles N3: less colour, open shadows), `Vivid`, `Night`, `Sun`, or `Custom` with values of your own ([below](#picture-look)) | The page on a Goggles 3; the bar over a live picture not yet |
+| Picture | **Shape** (Picture) | `16:9 Fullscreen` | Fill the screen, show the original pixels with `Native (1:1)`, or preserve the picture proportions with `Camera aspect ratio` | 16:9 flown |
+| OSD & HUD | **OSD** | On | The flight controller's MSP DisplayPort OSD | Flown |
+| OSD & HUD | **HUD** | `Center` | Antenna, channel, signal, mode, battery | Flown |
+| OSD & HUD | **HUD position**, **HUD size** | `Top`, `Medium` | Where and how large the HUD is | Flown |
+| OSD & HUD | **OSD size, place, elements** | | Opens [the OSD page](#the-osd-page) | |
+| Recording | **Record** (Recording) | `Lossless (60 fps)` | What the Record button and the radio switch start. `Off`: nothing. `DJI (30 fps)`: the goggles' own recorder, small files. `Lossless (60 fps)`: every received picture as it is, 620 MB a minute (540p90: all 90 a second, about 550 MB), folder `OpenOFDM`; [`tools/cells2video.py`](../tools/README.md#cells2videopy-lossless-recordings-to-mp4-the-easy-way) makes videos of it. `Both`: the two side by side; DJI's recording often breaks up then | DJI flown, Lossless on the computer |
+| Recording | **Start** (Start recording) | `Switch or button` | The Record button, and the sign `&0`..`&9` of the flight controller's OSD (Betaflight: AUX value, see [below](#record-with-a-switch-on-your-radio)), always. A switch that is already on when the channel opens starts the recording too. `Automatic`: also starts once by itself at the first picture of each opening; the button or the switch stop it | Switch flown |
+| Recording | **Watch recordings** (Goggles 3) | | Opens the page Recordings: watch, export an MP4, delete | |
 
 ## Advanced
 
-| Setting | Default | What it does | Tested |
-|---|---|---|---|
-| **E3T receiver** | `Flown` | Only `E3T`. `v3`: new gain control and a surer lock. `v4`: also a better channel estimation, and it holds its lock through a fade | `v4` a few flights; `v3` simulated |
-| **DC per radio frame** | On | Only `E3T` with `v3` or `v4`. Removes the receiver's own offset in every radio frame, for weak signals | Gain simulated |
-| **E3T antennas** | Quad | Only `E3T`. All 4 antennas or only the strongest | Flown |
-| **Glitch cleanup** | `Hide` | `Soften`: draws broken blocks soft instead of as coloured flashes. `Hide`: replaces single odd blocks by the same place of the picture before, or by a smooth patch, only where the reception was uncertain; nothing is more than 2 pictures old. `Hide rows`: also a row with an eighth of its cells in doubt, whole, from the picture before (at most 6 in a row). `Hide (cells)` (test, `DSP 4 antennas` with Weights that follow, not `+ corrected`, no extra log): as `Hide`, but the DSP also sends for every carrier whether it lay near the decision threshold, and a block counts as broken by what its doubtful cells could have done to it; it takes effect at the next start of the stream (other firmware: `ap_ofdm4fd2`/`ap_ofdm4sd2` + `dsp_rpc4d`, 15.1 instead of 12.3 MB/s over USB). **With `E3T`, `Hide` and `Hide rows` soften**: E3T could not be flown with them | `Hide` flown with `DSP` |
-| **Antennas** (`side_ant`, Goggles 3, DSP) | `Fold-out` | The goggles have six antennas for four receivers. The two in the middle are always in use; the left and the right receiver use the fold-out antenna or the one in the forehead pad: `Fold-out`, `Forehead`, `Left forehead`, `Right forehead`. The page shows which ones are in use. From the next channel opened | Switches on real goggles, range not compared |
-| **RF Band** | `Auto` | `Wide` for 720p60, 540p90, 1080p30; `Narrow` for 540p60 (`E3T` only). `DSP` always receives `Wide` | Wide flown |
-| **Early display** | On | Hands the picture over before its last rows are written | Flown |
-| **Panel at camera rate** | On | Runs the panel at 60 Hz in step with the camera instead of 100 Hz: about 6 ms less latency. The panel goes black for a moment when it changes | Flown |
-| **Panel follows the camera** | On | With *Panel at camera rate*: the panel's clock follows the camera, so the latency does not creep up (0.4 ms a minute). Goggles 3 only | Bench, 55 minutes |
-| **Manual display resync** (Goggles 3) | Off | Enables a deliberate hold and release over live video to realign the display on the ground | Host tests only |
-| **Show sync offset** (Goggles 3) | Off | Shows the signed difference between the panel refresh and its target over live video | Host tests only |
-| **Set the panel first** | Off | With *Panel at camera rate*: lets a recording wait until the panel is set | Simulated |
-| **Record all 60 pictures** | Off | With *Panel at camera rate*: DJI's recording gets all 60 pictures a second instead of 30 | Not tried live |
-| **Recordings at true speed** | Off | Writes the true frame times into the finished file | Hardly |
-| **OSD characters** | Letters only | Adds Betaflight's symbols, uses its whole font, or a [font from the SD card](#osd-fonts) with your flight controller's own symbols | Not tried live |
-| **Warnings** | `Signal and battery` | SIGNAL LOST on a picture that stands still, the goggles' battery; `Recording too`: also NO REC. `Off`: none, SIGNAL LOST neither | Not tried live |
-| **IQ** | | *More > IQ*: opens *IQ recorder* (Goggles 3) and *IQ stream*: raw samples, no picture ([TESTING.md](TESTING.md#iq-recorder)) | The page on a Goggles 3 |
-| **Logs in race modes** (Goggles 3) | Off | Only `DSP race` and `DSP ultra`. Off: these engines keep no logs, so nothing but the picture takes the goggles' time: no 2-second stats lines in `open_ofdm.log`, no IQ stream server (so no Record Logs, log pulls or IQ stream from the tester app while watching), no copy of the log to the SD card, no `log_rec` or `cpu` lines, and no rows in the health log `health.csv`. Start-up lines, warnings and errors are still written. On: the logs of the other engines. Also `race_log=1` in `dev.conf`. Used the next time a channel is opened. Also on the Tester Logs page | Tested on the goggles |
-| **Open what the scan finds** | Off | Opens the channel when the scan finds a single transmitter | Not tried live |
-| **HUD position**, **HUD size** | Top, Medium | Where and how large the HUD is | Flown |
+![The tab Display, with Advanced settings on](media/readme/settings-advanced.png)
+
+| Tab | Setting | Default | What it does | Tested |
+|---|---|---|---|---|
+| Radio | **Antennas** (Side antennas; `side_ant`, Goggles 3, DSP) | `Fold-out` | The goggles have six antennas for four receivers. The two in the middle are always in use; the left and the right receiver use the fold-out antenna or the one in the forehead pad: `Fold-out`, `Forehead`, `Left forehead`, `Right forehead`. The page shows which ones are in use. From the next channel opened | Switches on real goggles, range not compared |
+| Radio | **Open what the scan finds** | Off | Opens the channel when the scan finds a single transmitter | Not tried live |
+| Radio | **RF band** | `Auto` | `Wide` for 720p60, 540p90, 1080p30; `Narrow` for 540p60 (`E3T` only). `DSP` always receives `Wide` | Wide flown |
+| Radio | **E3T antennas** (Antennas) | `Quad (4 antennas)` | Only `E3T`. All 4 antennas or only the strongest | Flown |
+| Radio | **E3T receiver** | `Flown` | Only `E3T`. `v3`: new gain control and a surer lock. `v4`: also a better channel estimation, and it holds its lock through a fade | `v4` a few flights; `v3` simulated |
+| Radio | **DC per radio frame** | On | Only `E3T` with `v3` or `v4`. Removes the receiver's own offset in every radio frame, for weak signals | Gain simulated |
+| Picture | **Glitch cleanup** | `Hide` | `Soften`: draws broken blocks soft instead of as coloured flashes. `Hide`: replaces single odd blocks by the same place of the picture before, or by a smooth patch, only where the reception was uncertain; nothing is more than 2 pictures old. `Hide rows`: also a row with an eighth of its cells in doubt, whole, from the picture before (at most 6 in a row). `Hide (cells)` (test, `DSP 4 antennas` with Weights that follow, not `+ corrected`, no extra log): as `Hide`, but the DSP also sends for every carrier whether it lay near the decision threshold, and a block counts as broken by what its doubtful cells could have done to it; it takes effect at the next start of the stream (other firmware: `ap_ofdm4fd2`/`ap_ofdm4sd2` + `dsp_rpc4d`, 15.1 instead of 12.3 MB/s over USB). **With `E3T`, `Hide` and `Hide rows` soften**: E3T could not be flown with them | `Hide` flown with `DSP` |
+| OSD & HUD | **Warnings** | `Signal and battery` | SIGNAL LOST on a picture that stands still, the goggles' battery; `Recording too`: also NO REC. `Off`: none, SIGNAL LOST neither | Not tried live |
+| Recording | **DJI: all 60 pictures** (Record all 60 pictures) | Off | With *Panel at camera rate*: DJI's recording gets all 60 pictures a second instead of 30 | Not tried live |
+| Recording | **DJI: true speed** (Recordings at true speed) | Off | Writes the true frame times into the finished file | Hardly |
+| Recording | **DJI: wait for the panel** (Set the panel first) | Off | With *Panel at camera rate*: lets a recording wait until the panel is set | Simulated |
+| Display | **Early display** | On | Hands the picture over before its last rows are written | Flown |
+| Display | **Panel at camera rate** | On | Runs the panel at 60 Hz in step with the camera instead of 100 Hz: about 6 ms less latency. The panel goes black for a moment when it changes | Flown |
+| Display | **Panel follows the camera** | On | With *Panel at camera rate*: the panel's clock follows the camera, so the latency does not creep up (0.4 ms a minute). Goggles 3 only | Bench, 55 minutes |
+| Display | **Manual resync** (Manual display resync) (Goggles 3) | Off | Enables a deliberate hold and release over live video to realign the display on the ground | Host tests only |
+| Display | **Show sync offset** (Goggles 3) | Off | Shows the signed difference between the panel refresh and its target over live video | Host tests only |
+| More | **Tester Logs** | | Opens [Tester Logs](#tester-logs) | |
+| More | **IQ** | | Opens *IQ recorder* (Goggles 3) and *IQ stream*: raw samples, no picture ([TESTING.md](TESTING.md#iq-recorder)) | The page on a Goggles 3 |
+
+![The setting Antennas shows which ones are in use](media/readme/antennas.png)
 
 ## Record with a switch on your radio
 
@@ -89,16 +93,16 @@ is recorded, look for `record switch on` in the log: if it is missing, the sign 
 
 ## Display timing on Goggles 3
 
-Select **Advanced** and turn on **Early display** and **Panel at camera rate**. The next two controls work independently.
+All of this is on the tab **Display** (Advanced settings on). **Early display** and **Panel at camera rate** are on by default and have to stay on for it. The next two controls work independently.
 The N3 has a fixed panel and ignores both settings.
 
 - **Show sync offset** (`sync_offset`) displays the same offset as `slack` in the receiver log. For example,
   `SYNC +10.3 MS` means the panel starts scanning 10.3 ms later than the target. Negative means early.
   This measures display alignment only. `SYNC --` means there is no reliable offset yet. For a 90 fps camera
   select **Video mode → 540p90** to request 90 Hz. With the default Auto setting the panel stays at 100 Hz for this mode.
-- **Manual display resync** (`manual_sync`) enables a shortcut. **Use it only on the ground. The display briefly goes black.**
-  Close the menu, hold RIGHT on the live picture until `RELEASE RIGHT TO RESYNC` appears, then release.
-  A tap still opens Picture. Each hold requests one adjustment. Changing the setting or starting a channel cannot trigger it.
+- **Manual resync** (`manual_sync`) enables a shortcut. **Use it only on the ground. The display briefly goes black.**
+  Close the menu, hold RIGHT on the live picture for 2 seconds until `RELEASE RIGHT TO RESYNC` appears, then release.
+  A tap still opens the picture bar. Each hold requests one adjustment. Changing the setting or starting a channel cannot trigger it.
   The viewer blocks a manual adjustment when it detects arming or DJI recording, or while it is learning the camera timing.
   A bench camera without a DISARMED message can use the shortcut. Automatic synchronisation keeps its existing checks.
 
@@ -107,20 +111,19 @@ three together have only been tried on a computer.
 
 ## Picture look
 
-Three places to adjust it, and all change the same settings at once:
+Two places to adjust it, and both change the same settings at once:
 
 - **Over the live picture: push the joystick right.** A bar opens at the foot of the picture, which goes on above it.
   LEFT/RIGHT choose, UP/DOWN change, BACK closes; after 15 seconds without a key it closes by itself. While it is open
   the HUD is hidden and the keys are the bar's (UP/DOWN do not change the channel). DJI's menu, which was on
   joystick right too, stays on OK (on the Goggles N3 OK is Record).
-- **In the channel list: Picture**, below the bands. The same values with a drawn sample, as no channel is open there.
-  *Adjust over the live picture* opens the channel watched last, and the bar with its first picture.
-- **In the settings: Settings > Picture > Adjust colours.** The same page without the
-  list; while OpenOFDM shows its picture, the bar over it instead. On the Goggles 3 it needs Analog FPV closed.
+- **In the settings: Settings → Picture → Adjust colours.** The same values with a drawn sample, as no channel is open there.
+  **Adjust live picture** opens the channel watched last, and the bar with its first picture. If OpenOFDM shows its picture
+  already, *Adjust colours* opens the bar over it.
 
 | | Range | Neutral | What it does |
 |---|---|---|---|
-| **Look** | `Natural`, `Vivid`, `Night`, `Sun`, `Custom` | `Natural` | `Vivid`: contrast 110 %, saturation 135 %. `Night`: shadows lifted (gamma 75, brightness +6, contrast 95 %, saturation 90 %). `Sun`: contrast 105 %, saturation 110 %, gamma 110. This is the menu's **Picture look** (`look`) |
+| **Look** | `Natural`, `Vivid`, `Night`, `Sun`, `Custom` | `Natural` | `Vivid`: contrast 110 %, saturation 135 %. `Night`: shadows lifted (gamma 75, brightness +6, contrast 95 %, saturation 90 %). `Sun`: contrast 105 %, saturation 110 %, gamma 110. This is the setting **Look** (`look`) |
 | **Brightness** | -40 .. +40 | 0 | Added to every level (of 255) |
 | **Contrast** | 50 .. 150 % | 100 % | Around middle grey |
 | **Saturation** | 0 .. 200 % | 100 % | 0: black and white |
@@ -128,13 +131,13 @@ Three places to adjust it, and all change the same settings at once:
 | **Warmth** | -10 .. +10 | 0 | Towards blue, towards orange |
 
 Moving a value makes a `Custom` of the look that was shown, in place of the old `Custom`. Its values are kept in
-`/data/tinkerglass/data/open_ofdm/picture.conf`. *Back to Natural* leaves them there: choose `Custom` to have them again.
+`/data/tinkerglass/data/open_ofdm/picture.conf`. **Reset picture** goes back to `Natural` and leaves them there: choose `Custom` to have them again.
 
 - **Goggles N3**: `Natural` is saturation 80 %, gamma 85, brightness +8, as the picture as received has strong colours and
   black shadows there. As received is `Custom` with brightness 0, contrast 100 %, saturation 100 %, gamma 100. Near an HDZero
   recording: brightness +24, contrast 85 %, saturation 60 %. Not tried on the goggles yet.
 - **Natural costs nothing** (Goggles 3): the picture is bit for bit as before. A look is worked in while each row is decoded, before
-  the stretch and the OSD, with every kind of **Picture**, **Glitch cleanup** and **Early display**. The OSD and the HUD keep their colours.
+  the stretch and the OSD, with every kind of **Shape**, **Glitch cleanup** and **Early display**. The OSD and the HUD keep their colours.
   Estimated 0.3 to 0.7 ms of one core a picture at 720p60; not measured on the goggles yet (`cpu=` in the log).
 - **Recordings**: *Lossless* stays as received, whatever the look; `tools/cells2video.py --look vivid` (or `--contrast 110` ...)
   gives a video the same looks. *DJI* records what the panel shows, so with the look.
@@ -143,7 +146,7 @@ Moving a value makes a `Custom` of the look that was shown, in place of the old 
 
 ## OSD fonts
 
-**OSD characters → Font from SD card** draws the flight controller's OSD with a font file: its letters and all its
+**Characters → Font from SD card** on [the OSD page](#the-osd-page) draws the flight controller's OSD with a font file: its letters and all its
 symbols and icons, for Betaflight, INAV (both of its pages), ArduPilot and QUICKSILVER. Fonts do not come with the mod;
 copy your own to the folder `OpenOFDM/fonts` on the SD card.
 
@@ -163,11 +166,13 @@ copy your own to the folder `OpenOFDM/fonts` on the SD card.
 
 ## The OSD page
 
-**Apps → OpenOFDM → OSD** (below the bands in the channel list) has all of the OSD's settings, with a sample of what they
+![The OSD page](media/readme/osd.png)
+
+**Settings → OSD & HUD → OSD size, place, elements** has all of the OSD's settings, with a sample of what they
 do: on or off, characters, font file, size, place, brightness, the black edge, and which elements and areas are hidden.
 LEFT and RIGHT change a value; it is stored at once. The sample is a drawn Betaflight OSD, not your quad's.
 
-On, off and the characters are the menu's settings. The others are kept in
+On, off and the characters (`Letters only` by default, `With symbols`, `Betaflight font`, `Font from SD card`) are the mod's settings. The others are kept in
 `/data/tinkerglass/data/open_ofdm/osd.conf`, one `key=value` a line, which can be written by hand too; the picture follows
 it within about a second:
 
@@ -186,40 +191,47 @@ What is hidden is missing in the goggles and in what they record from the screen
 
 ## Tester Logs
 
-The switches openOFDM testers need, on one page: **Settings > More > Tester Logs**, with Advanced settings on. OK turns the row in focus on or off; BACK closes. Most rows are keys of `data/open_ofdm/dev.conf` (the rest of the file is kept); two are the mod's settings and show on the settings page too.
+The switches OpenOFDM testers need, on one page: **Settings → More → Tester Logs**, with Advanced settings on. OK turns the row in focus on or off; BACK closes. Most rows are keys of `data/open_ofdm/dev.conf` (the rest of the file is kept); two are the mod's settings.
 
 | Row | Default | Where it is kept | What it does | From when |
 |---|---|---|---|---|
 | **Record Logs** | Off | `dev.conf` `log_rec` | At every start of a channel, the goggles' whole live log to the SD card (`OpenOFDM/logs`), or `data/open_ofdm/logs` without a card | Next channel |
 | **Radio detail in the log** | Off | `dev.conf` `rx_log` | The radio chip's gain, levels and weights in the log (loads the radio firmware with the extra log). Not with *DSP 16-bit*, which has none | Next channel |
-| **Logs in race modes** | Off | setting `race_log` | See Advanced above | Next channel |
+| **Logs in race modes** | Off | setting `race_log` | Only `DSP race` and `DSP ultra`, Goggles 3. See [below](#logs-in-race-modes) | Next channel |
 | **Goggles health log** | On | `dev.conf` `health_log` | A row of battery, temperatures, fan, CPU and memory in `health.csv` every 30 s | Within 30 s |
 | **IQ server on Wi-Fi** | Off | `dev.conf` `iq_net` | The IQ stream server (logs, status, log pulls) also on Wi-Fi, not only on USB and adb | Next channel |
 | **Stream IQ while watching** | Off | setting `iq_live` | Raw samples with the picture to a phone or PC. It watches with the E3T engine, whatever the Engine setting says, so it adds latency | Next channel |
 | **Phone over USB-C** | Off | `dev.conf` `usb_aoa` | The tester app on a USB-C to USB-C cable: the goggles take the phone from DJI's own link (`usb_aoa`) and pass the IQ stream to the app. Off: within 2 s the phone is DJI's again (DJI Fly over the cable), with no need to plug it again | At once |
 
+### Logs in race modes
+
+Off: `DSP race` and `DSP ultra` keep no logs, so nothing but the picture takes the goggles' time. There are no 2-second stats
+lines in `open_ofdm.log`, no IQ stream server (so no Record Logs, log pulls or IQ stream from the tester app while watching),
+no copy of the log to the SD card, no `log_rec` or `cpu` lines, and no rows in the health log `health.csv`. Start-up lines,
+warnings and errors are still written. On: the logs of the other engines. Also `race_log=1` in `dev.conf`. Tested on the goggles.
+
 ## Development: dev.conf
 
-The switches for development are not in the menu. They are read from `/data/tinkerglass/data/open_ofdm/dev.conf`, one
+The switches for development are not in the menu, apart from those on the page [Tester Logs](#tester-logs). They are read from `/data/tinkerglass/data/open_ofdm/dev.conf`, one
 `key=value` a line with the keys and values the menu had ([`view/dev_conf.h`](../view/dev_conf.h)); without the file,
 everything is as released. A key in `dev.conf` also wins over the same key of the menu.
 
 | Key | Values (default) | What it does |
 |---|---|---|
-| `engine` | `E3T`, `DSP`, `DSP 4 antennas`, `DSP 4 antennas (upstream)`, `DSP (recommended)`, `DSP 16-bit (test)` | `DSP`: 2 antennas. `DSP 4 antennas (upstream)`: earlynerd's firmware of `67d9f44` unchanged ([`fw/ant4u/`](../fw/ant4u/README.md)) |
+| `engine` | `E3T`, `DSP`, `DSP 4 antennas`, `DSP 4 antennas (upstream)`, `DSP (recommended)` (default), `DSP 16-bit (test)`, `DSP race`, `DSP ultra`, `IQ recorder` | `DSP`: 2 antennas. `DSP 4 antennas (upstream)`: earlynerd's firmware of `67d9f44` unchanged ([`fw/ant4u/`](../fw/ant4u/README.md)) |
 | `weights` | `Off`, `On`, `Faster` (default with DSP on the Goggles 3), `On + corrected`, `Faster + corrected`, `Steadier`, `Steadier + corrected`, `Steadier (short)`, `Steadier (short) + corrected` | DSP 4 antennas: how the weights follow, see [TECHNICAL.md](TECHNICAL.md). `Steadier (short)` (default with DSP on the N3): the symbols wait 0.31 ms instead of 0.47 ms (`steady=2`), run on the N3 only. The raw switches of before (`follow`, `follow_fast`, `steady`, `follow_fix`) work too |
-| `rx_log` | `0`, `1` | With weights that follow: the radio chip's gain, levels and weights in the log. Never run on the radio |
+| `rx_log` | `0`, `1` | With weights that follow: the radio chip's gain, levels and weights in the log. Also **Radio detail in the log** on the page Tester Logs. Never run on the radio |
 | `pair` | `0`, `1` | E3T v4, Quad, wide: the best mix of the antennas for every carrier. Never run on the radio |
 | `ant_fast` | `0`, `1` | E3T v4, 4 antennas: new weights every 0.8 ms instead of 1.6 ms. Simulated |
 | `look_short` | `0`, `1` | E3T v4: 11 symbols looked ahead instead of 15. Simulated |
 | `c2d` | `Off`, `4 strips`, `9 strips`, `15 strips` | The 2D unit stretches the picture. Never run on the goggles |
-| `panel_rows` | `0`, `1` | With Panel at camera rate: the panel reads its rows faster. Simulated |
-| `panel_90` | `0`, `1` | With Panel at camera rate: 540p90 gets the panel at 90 Hz too (2243x1177), instead of its 100 Hz. Simulated, never tried on the goggles. Ignored on the N3 (fixed 60 Hz LCD) |
-| `direct` | `0`, `1` | Writes every row into the shown picture. Bench only |
+| `panel_rows` | `0`, `1` | With Panel at camera rate: the panel reads its rows faster. On by itself with `DSP race` and `DSP ultra`. Simulated |
+| `panel_90` | `0`, `1` | With Panel at camera rate: 540p90 gets the panel at 90 Hz too (2243x1177), instead of its 100 Hz. On by itself with **Video mode → 540p90** and with `DSP race` and `DSP ultra`. Simulated, never tried on the goggles. Ignored on the N3 (fixed 60 Hz LCD) |
+| `direct` | `0`, `1` | Writes every row into the shown picture. On by itself with `DSP ultra`. Bench only |
 | `gain` | dB (`12`) | The receiver's gain at the start and for the scan |
 | `agc_max` | dB (`43`), default the firmware's top, 45 | DSP 4 antennas: the AGC goes no higher. At +45 dB the carriers around the DC hole can come wrong in every symbol: diagonal stripes of broken blocks. Never run on the radio |
 | `lo_offset` | kHz, `-500`..`500` (default `-92`, earlynerd's; not flown yet) | DSP 4 antennas (our firmware): the LO this far from the channel. It replaces the default, it is never added to it: `0` puts the LO back on the channel, `-105` is our earlier shift. Within +-150 kHz the radio's own NCO stays at 0 (its hardware DC correction removes the LO leakage) and the AP's DSP NCO takes the offset back; beyond that the radio's NCO does it as before. The receiver's DC lands on carrier `-1 + lo_offset/26.37` (as `test/lo_offset_test.c` counts; earlynerd calls the same place K = -3.5 for `-92`), plus the VTX's own frequency error (`-1 + nco/26367` with the `nco=` of the rxlog line). The AP's pilot-phase vote leaves comb place K = -4 (never sent) and the places next to the DC out, so the DC may sit anywhere in the hole (images before 2026-12-23 broke up at `-79`). The other engines always use 0. The log says `LO -92 kHz from the channel` and `lo=<channel-92> kHz` |
-| `side_ant` | the menu's four, or `As before` | *Antennas* of the menu, and wins over it. DSP 4 antennas and 16-bit, Goggles 3: which antennas the left and the right receiver use (the goggles have six antennas for four receivers). `As before` leaves the switches as v0.2.3 did, probably left on the headband, right on the fold-out. From the next channel open; the log says `side antennas: ... now left ..., right ...`. All five switch on real goggles (DSP); what it does for range is not measured yet |
+| `side_ant` | the menu's four, or `As before` | **Antennas** of the menu, and wins over it. DSP 4 antennas and 16-bit, Goggles 3: which antennas the left and the right receiver use (the goggles have six antennas for four receivers). `As before` leaves the switches as v0.2.3 did, probably left on the headband, right on the fold-out. From the next channel open; the log says `side antennas: ... now left ..., right ...`. All five switch on real goggles (DSP); what it does for range is not measured yet |
 | `watch_storm` | `0`, `1` | DSP 4 antennas: the watchdog ([`dsp_watch.h`](../view/dsp_watch.h)) also starts the stream anew in a storm of lock resets without a picture |
 | `soft_reacq` | `0`, `1` | DSP 4 antennas: when the watchdog fires, the radio first searches anew in the samples of the running stream (no retune, no stop: frame start, CFO and timing from the ring, demodulator and weights anew). Only if no picture came when it fires again does it start the stream anew as before ([`reacq.h`](../view/reacq.h)). The log says `searching anew in the running stream` and `picture again … ms after the watchdog`. Needs the radio images of this version; older ones ignore it, then the full restart follows one watchdog round later. Never run on the radio |
 | `carrier_marks` | `1`, `0` | DSP 4 antennas, "Hide": places in the symbol where impossibly coded blocks pile up are learned from the pictures, and their cells are marked so that Hide replaces their blocks. The log's `dcx=` says how many places, looks that found some / looks |
@@ -236,7 +248,7 @@ everything is as released. A key in `dev.conf` also wins over the same key of th
 | `iq_format` | as the app names them, default `Wide 27 MS/s (IQ66 4-Ant MRC)` | IQ stream: the format it starts with; the app can change it |
 | `iq_fast_gain` | `1`, `0` | IQ stream, N3: the radio's own fast gain |
 | `convert` | `0`, `1`, `h264`, `jpeg`, `ienc` | **Recordings** in the channel list: watch a lossless recording, export it as a video, delete it. Shown on the Goggles 3, on the N3 only with `1` (not tried there). `0` hides it, the others name the encoder: [CONVERT.md](CONVERT.md) |
-| `testmode` | `0`, `1` | **What do these do?** also runs the test plan `data/open_ofdm/testplan.txt` ([`testplan.h`](../src/testplan.h)): OK is *Next test*, RIGHT *Restart tests*. A test's keys that the menu does not have, and its `engine`, are written into `dev.conf` |
+| `testmode` | `0`, `1` | For the test plan `data/open_ofdm/testplan.txt` ([`testplan.h`](../src/testplan.h)) of the page *What do these do?*. The menu does not show that page at the moment |
 
 ## Known problems
 
@@ -247,9 +259,9 @@ everything is as released. A key in `dev.conf` also wins over the same key of th
 ## Full descriptions
 
 The goggles keep a mod.json of at most 12 KiB as compact JSON (`limits.mod_manifest_max`, checked by
-`tools/test/test_manifest_size.py`). The full text of each setting:
+`tools/test/test_manifest_size.py`). The full text of each setting, with the names that `mod.json` has:
 
-- **Settings** (`ui_mode`) shows Engine, Recording, Start recording, Resume last channel, OSD, HUD, On signal loss, Video mode, Picture and Picture look in Simple mode, on the page Settings. Advanced shows all of them there; Full list also on the mod's page in tinkerglass. Hidden settings keep their values and still apply.
+- **Detail** (`ui_mode`), on the page Settings **Advanced settings**: Simple shows the settings of the table [Simple](#simple) on the page Settings. Advanced shows all of them there. Full list also has them on the mod's page in tinkerglass. Hidden settings keep their values and still apply.
 - **Engine** (`engine`): Where the signal is demodulated. DSP (recommended), by earlynerd: in the radio chip itself, with all 4 antennas and weights that follow a moving aircraft, faster; the lowest latency (just milliseconds behind the HDZero goggles) and the cleanest picture in our flights; wide band only. DSP 16-bit (test): the same engine with firmware of its own ([`fw/ant4w/`](../fw/ant4w/README.md)) that takes 16-bit instead of 8-bit samples from every antenna and bypasses an antenna's external amplifier on a strong signal; bench tested with a 720p60 transmitter and flown once for 2 minutes indoors; Goggles 3 only, the N3 uses the usual engine; with weights or an extra log set in dev.conf that it has no images for, the usual engine starts too. E3T, by yi5: in the goggles' main processor, from raw samples of 4 antennas; about 10 ms more latency and more glitches, but it also receives the narrow band (540p60) and holds on longer at distance. Takes effect the next time a channel is opened: leave with BACK and open it again. If DSP does not start, a message says so; nothing else is tried in its place. A file of before with DSP, DSP 4 antennas or DSP 4 antennas (upstream) is read as DSP (recommended); the others are in dev.conf.
 - **Recording** (`recording`): What the Record button and the radio switch start, as long as OpenOFDM runs. Off: nothing. DJI (30 fps): the goggles' own recorder, a DJI_nnnn.MOV with the OSD in it; it records what the panel shows, so at 540p90 (panel at its 100 Hz) about 50 of the 90 pictures a second. Lossless (60 fps): every received picture written to the SD card as it came off the air, all 60 a second, at their true times, not encoded again; 620 MB a minute and a fast card. The name stays for the settings saved with it: a 540p90 camera gets all 90 pictures a second (about 550 MB a minute, less data a second than 720p60), and its videos are 90 fps; the files (folder OpenOFDM) are watched and exported on the page Recordings (Goggles 3); tools/cells2video.py turns them into MP4 videos on a computer. The default since v0.2.2 (before: Both). Both: the two at the same time, but DJI's recording often breaks up then; if DJI's recorder stops by itself (a full card), the lossless one stops too. Takes the place of Lossless recording (cells): Off there is DJI here, Both is Both, Lossless only is Lossless.
 - **Start recording** (`rec_start`): Switch or button: the Record button, and Betaflight's OSD element AUX value as &0 .. &9 (the radio switch), which is always on now: a change of the switch starts or stops, and a switch that is on already when the channel opens starts too. The sign comes with the picture, so a picture of another pilot can carry it as well. Automatic: also once by itself at the first picture each time a channel is opened; the button or the switch stop it, and it does not start again until the channel is opened again. Leaving OpenOFDM ends every recording. Record by radio switch (rec_switch) is gone; dev.conf rec_switch=0 turns the switch off.
@@ -259,12 +271,12 @@ The goggles keep a mod.json of at most 12 KiB as compact JSON (`limits.mod_manif
 - **HUD** (`hud_side`): Active antenna, channel, signal level, mode, and goggles battery. Center draws a slim single-row strip at the top or bottom edge (top center by default); hides under DJI menus.
 - **E3T receiver** (`rx`): E3T only. Flown is the receiver with the most flights, the one of the first version. v3 has a new gain control, a surer lock and picture starts found deeper in noise. v4 also has a better channel estimation and holds its lock through a fade. v4 has flown only a few times, v3 not yet. A change tunes anew: the picture is gone for a second or two, so change it on the ground.
 - **DC per radio frame** (`dc_frame`): With v3 and v4: takes the receiver's own offset off every radio frame instead of following it slowly. Meant for weak signals. Flown never does it. A change tunes anew, as with Receiver.
-- **Antennas** (`diversity`): Quad monitors all four antennas and switches with OFDM-safe hysteresis when another antenna is stronger; Single locks onto the strongest antenna at tune time.
+- **Antennas** (`diversity`), on the page Settings **E3T antennas**: Quad monitors all four antennas and switches with OFDM-safe hysteresis when another antenna is stronger; Single locks onto the strongest antenna at tune time.
 - **Glitch cleanup** (`broken`): Show: as received. Soften: a block that was received badly is drawn soft and in the colour around it instead of as a coloured flash; nothing old is shown, but thin things such as wires and branches can vanish in a soft spot. Hide: single white, black or coloured blocks that stand out are replaced by the same place of the picture before (never more than 2 pictures old) or by a smooth patch between the neighbours; only where reception was uncertain. Hide rows: also a row with an eighth of its cells in doubt is shown whole as in the picture before (at most 6 pictures in a row). Hide (cells) (a test): as Hide, but each carrier's own doubt from the DSP's slicer decides which blocks may be broken, not only how well the whole symbol came; it needs DSP 4 antennas with following weights and starts with the next stream. With E3T, Hide and Hide rows soften instead: E3T could not be flown with them. When the signal is really gone most of the picture stays broken: land or turn back as without them.
 - **RF Band** (`band`): Auto detects Wide (720p60/540p90/1080p30, 27 MS/s) vs Narrow (540p60, 17 MS/s) from cyclic prefix on each tune. DSP always receives Wide.
 - **Video mode** (`video_mode`): Auto takes the mode the VTX names in its status byte; 540p90 is told from 720p60 only by that byte, so without it no 540p90 picture is shown. A fixed mode (720p60, 1080p30, 540p90) is decoded from the start; if the VTX names another one, that one counts. 540p90 also gives the panel 90 Hz with Panel at camera rate (as dev.conf panel_90); not on the Goggles N3, whose LCD keeps its one 60 Hz timing (there the DSP engine decodes 540p90 and the panel shows it at 60 Hz; E3T on the N3 is 540p60 only). Applied live. 540p90 has been flown by testers only.
 - **Picture** (`aspect`) controls how the image fits the panel. **16:9 Fullscreen** stretches the image to fill the panel. **Native (1:1)** centers the decoded image without scaling; Early display and Panel at camera rate work with it too (flown on a Goggles 3 at 720p60; the other modes only simulated). The panel goes down the small picture faster than its rows arrive, so it is shown a little later than fullscreen: about 1.5 ms at 720p60, 2 to 3 ms in the 540 modes, nothing at 1080p30. Changing to or from Native lets the panel be set anew, which makes it black for a moment. **Camera aspect ratio** fills the panel height and adds black side bars for 4:3 cameras and 540 modes. In 720p60 it uses the aspect ratio reported by the transmitter.
-- **Picture look** (`look`): Natural, Vivid, Night, Sun, or Custom, whose brightness, contrast, saturation, gamma and warmth are set on the channel list's page Picture or over the live picture with the joystick pushed right. See [Picture look](#picture-look).
+- **Picture look** (`look`): Natural, Vivid, Night, Sun, or Custom, whose brightness, contrast, saturation, gamma and warmth are set under Settings → Picture → Adjust colours or over the live picture with the joystick pushed right. See [Picture look](#picture-look).
 - **Early display** (`early`): Hands a picture to the display while its last rows are still being written, timed to be ahead of the panel: up to one refresh (10 ms) less latency. Turn it off if the bottom of the picture tears.
 - **Panel at camera rate** (`match`): Experimental. The panel is set to the camera's 60 Hz, in step with it: less latency and even motion. The picture goes black for a moment then: after 20 seconds of clear picture the first time, about 2 seconds after the picture once the camera's rate is known, and once more about 4 seconds after a new battery. Never in flight if Betaflight's OSD element Disarmed is on the screen: the panel is then set only while it says DISARMED. Needs Early display; for 720p60, 1080p30 and 540p60, the last two only simulated. 540p90 stays at 100 Hz (one picture in nine shows twice) unless dev.conf panel_90=1. DJI's recorder gets only 30 pictures a second meanwhile, or all 60 with Record all 60 pictures; at 540p90 it takes every second refresh (about 50 a second at 100 Hz, 45 at 90 Hz), and Record all 60 pictures does nothing there.
 - **Panel follows the camera** (`panel_follow`): With Panel at camera rate, moves the panel's pixel clock by at most 250 millionths while it runs, so the delay does not creep and the panel is not set again for that ([TECHNICAL.md](TECHNICAL.md#the-panels-clock-viewgenlockh-viewtrimc)). It writes one register through `/dev/mem`. Read when the viewer starts: leave the picture with BACK and open the channel again, changing the channel is not enough. The menu's alone, `dev.conf` does not count. Bench tested on one Goggles 3 (2026-12-25, 55 minutes: from USB to the panel's refresh 3.6 to 3.8 ms all the time and one repeated picture; without it 0.41 ms more every minute, up to 18.4 ms, then a slip), not flown. No effect on the N3.
@@ -273,6 +285,6 @@ The goggles keep a mod.json of at most 12 KiB as compact JSON (`limits.mod_manif
 - **Recordings at true speed** (`rec_times`): Once a recording is over, its file gets frame times that add up to the time it really took: DJI's own make it play too slow. Only the times are written, never the pictures. Off by default: it changes the finished file on the SD card and has hardly been tested.
 - **OSD characters** (`osd_font`): With symbols adds Betaflight's own signs to the large letters: battery, link quality, arrows, horizon, cross hairs, units. Betaflight font has its smaller letters as well. Letters only leaves the signs out. Font from SD card takes letters and symbols from a file, see [OSD fonts](#osd-fonts). INAV's and ArduPilot's symbols have other numbers than Betaflight's: with the built-in font only their letters are drawn, never a wrong symbol.
 - **Warnings** (`warnings`): Signal and battery: SIGNAL LOST on the last picture when nothing new came for 0.3 seconds (afterwards the first picture is shown only once it is whole), and the goggles' battery at 15 %. Recording too: also NO REC when the radio's record switch is on, or the quad is armed, and nothing is recorded, and when the SD card is missing or nearly full. Armed is known only if the OSD has Betaflight's element Disarmed. Off: none of them. Signal lost warning (lost) is part of this now. A weak signal is not written over the picture any more, only in the log (`hud: warnings 0x01`).
-- **Open what the scan finds** (`scan_open`): When Scan Now finds a single transmitter, its channel opens after 3 seconds. With a second one about as strong on another channel, the strongest is marked and you choose.
+- **Open what the scan finds** (`scan_open`): When **Scan** finds a single transmitter, its channel opens after 3 seconds. With a second one about as strong on another channel, the strongest is marked and you choose.
 - **HUD position** (`hud_vpos`): Top, Middle or Bottom when on the Left or Right side; with Center, Bottom moves the strip to the bottom edge.
 - **HUD size** (`hud_size`): The reception HUD's size.

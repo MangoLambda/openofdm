@@ -6,11 +6,11 @@ The steps below are for the Goggles 3. For the Goggles N3 see [BUILD-N3.md](BUIL
 
 ## Before you start
 
-- **Fly with the system's own goggles, never with the mod.** The Goggles 3 only lie next to you and record.
-- Goggles 3 need firmware `01.00.1600`. [Install the mod](../README.md#install) into memory only: a restart removes it.
-- Use 720p60, a channel and a power that are allowed where you are, and set **RF Band** to **Wide**.
+- **Experimental. You may lose your drone.** Fly with the system's own goggles, never with the mod. The Goggles 3 only lie next to you and record.
+- Goggles 3 need firmware `01.00.1600`. [Try the mod in RAM](INSTALL.md#easiest-openofdmorg): a restart removes it.
+- Use 720p60, a channel and a power that are allowed where you are, and set **Radio → RF band** to `Wide` (with Advanced settings).
 - A quad on the bench gets hot: blow air at it, use low power and unplug it between the runs.
-- Set **Settings > More > Advanced settings** to `Advanced` to see all settings. After a change of **Engine**, press **BACK** and open the channel again.
+- Settings are under **Apps → OpenOFDM → Settings**. Set **More → Advanced settings** to `Advanced` to see all of them. After a change of **Engine**, press **BACK** and open the channel again.
 - Leave every setting that is not named here at its default.
 
 ## The three setups
@@ -29,7 +29,7 @@ Quad on the bench, 2 to 3 m away. Open the channel with A, B and C in turn and w
 
 ## Test 2: latency (15 minutes)
 
-For this test also turn on **Panel at camera rate**, in all setups. Do not record on the goggles.
+For this test leave **Display → Panel at camera rate** on (the default), in all setups. Do not record on the goggles.
 
 1. Put the quad on a table, fixed, with its camera towards a white wall. A lamp lights up the wall, not the camera.
 2. Put both goggles side by side, both on the quad's channel. Rest a phone so that it sees **one lens of each** and **the lit wall**, all in one picture.
@@ -42,7 +42,7 @@ Send the clips as they are, not through a messenger that makes them smaller.
 
 ## Test 3: reception (3 flights of 2 to 3 minutes)
 
-Turn **Panel at camera rate** off again: with it, the goggles record only 30 pictures a second.
+Leave **Recording → Record** at `Lossless (60 fps)` (the default). If you use `DJI (30 fps)`, turn **Panel at camera rate** off: with it, DJI's recorder gets only 30 pictures a second.
 
 1. Put the Goggles 3 as close as you can to the goggles you fly with, at the same height.
 2. Record on **both** goggles.
@@ -91,11 +91,13 @@ Raw samples, telemetry and logs live to a phone or a computer (TGIQ protocol, [`
 with an app that speaks it. The client can also fetch the log files of the power-on session.
 
 - **Settings → More → IQ** (with Advanced settings), **IQ stream**, pick the channel: no picture; the app can change channel, gain and format.
-- **Stream IQ while watching** (settings, Advanced, off by default): the picture stays, the engine is E3T, the app cannot retune.
-- It goes over USB-C. For Wi-Fi set `iq_net=1` in `dev.conf`, only in a network you trust: there is no password.
+- **Settings → More → Tester Logs → Stream IQ while watching** (off by default): the picture stays, the engine is E3T, the app cannot retune.
+- It goes over USB-C. For Wi-Fi turn on **IQ server on Wi-Fi** on the same page (`iq_net=1` in `dev.conf`), only in a network you trust: there is no password.
 - The logs can hold more than radio data (the goggles' system log, device details): look at them before you pass them on.
 
 ## Reading the receiver log
+
+<https://openofdm.org/logs> reads `open_ofdm.log` in your browser and shows where the picture was bad. The file is not uploaded.
 
 Each live or IQ capture session in `open_ofdm.log` starts with the installed plugin version and the goggles' UTC time.
 Each Sparrow2 load attempt records its own start time and image name, including retries.
@@ -112,7 +114,7 @@ The viewer build date identifies when the code was compiled.
 
 - The recordings of both goggles and the clips, named by setup (`A`, `B`, `C`)
 - Goggles firmware, the VTX, camera, channel and power, and which antennas each pair of goggles has
-- The log, under **Home → OpenOFDM log**. Look through it before you send it
+- The log `open_ofdm.log`: save it on <https://openofdm.org/logs>, or read it on the goggles under **More → tinkerglass → Logs → OpenOFDM**. Look through it before you send it
 - What you saw yourself: breakup, freezes, delay, anything strange
 
 Post it on [Discord](https://discord.gg/6zQ3ApQqKN) or as an [issue](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/issues). "It did not work" helps too.
