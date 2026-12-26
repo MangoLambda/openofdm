@@ -5,6 +5,11 @@ Versions marked `-experimental` are test builds: fly them only where losing the 
 
 ## [Unreleased]
 
+### No more WEAK SIGNAL over the picture
+
+- **The warning *WEAK SIGNAL* is gone from the picture.** The picture and the HUD's antennas show it already. It stays in the
+  log. *SIGNAL LOST* on a picture that stands still, the battery and the recorder's warnings stay.
+
 ### Choose your antennas
 
 - **New setting *Antennas*** (Settings > Radio, Advanced, Goggles 3, DSP): the goggles have six antennas for four receivers. The two

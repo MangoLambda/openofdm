@@ -59,7 +59,7 @@ static const srow_t OSDHUD[] = {
     { "hud_side", "HUD", "The goggles' own line: antennas, channel, signal, video mode, battery.", 0, 0 },
     { "hud_vpos", "HUD position", "With HUD in the center: at which edge it is.", HUD, 0 },
     { "hud_size", "HUD size", "How large the HUD is.", HUD, 0 },
-    { "warnings", "Warnings", "WEAK SIGNAL, SIGNAL LOST and the goggles' battery. Recording too: also when nothing is recorded, or the SD card is missing or full.", ADV, 0 },
+    { "warnings", "Warnings", "SIGNAL LOST and the goggles' battery. Recording too: also when nothing is recorded, or the SD card is missing or full.", ADV, 0 },
 };
 static const srow_t RECORD[] = {
     { "recording", "Record", "Lossless: every picture, about 620 MB a minute. DJI: small files, 30 pictures a second. Both: the two at once.", 0, 0 },

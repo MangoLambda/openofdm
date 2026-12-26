@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
  * hud_warn — warnings beside the reception HUD (setting "Warnings"), for the two things a pilot cannot see in time:
- *   WEAK SIGNAL          the picture is breaking up; on the N3 only when the signal is weak too. (No signal at all: the HUD says so.)
+ *   weak signal          the picture is breaking up; on the N3 only when the signal is weak too. For the log only: the pilot sees it
+ *                        in the picture and in the HUD's antennas.
  *   SIGNAL LOST          no new picture for 0.3 s (WARN_LOST_US).
  *   SIGNAL LOST · 4 S    the same while the last picture is held (hold.h, setting "On signal loss"), with the seconds since
  *                        it; also with the warnings Off, as a picture that stands still must never pass for a live one.
@@ -251,13 +252,14 @@ static inline hud_card_t warn_card_draw_held(const g3h_cache_t *c, unsigned warn
     static const struct { unsigned bit; const char *text; uint32_t rgb, ink; } T[] = {
         { WARN_HELD,        "SIGNAL LOST",         0xffb000u, 0x101010u },     /* (text: warn_held_text) amber: it searches */
         { WARN_LOST,        "SIGNAL LOST",         0xd81e1eu, 0xffffffu },
-        { WARN_SIGNAL,      "WEAK SIGNAL",         0xd81e1eu, 0xffffffu }, { WARN_NO_REC,  "NO REC",     0xd81e1eu, 0xffffffu },
+        { WARN_NO_REC,  "NO REC",     0xd81e1eu, 0xffffffu },
         { WARN_DJI_STOPPED, "DJI REC STOPPED",     0xd81e1eu, 0xffffffu },
         { WARN_NO_CARD,     "NO SD CARD",          0xd81e1eu, 0xffffffu }, { WARN_FULL,    "SD FULL",    0xd81e1eu, 0xffffffu },
         { WARN_NEARLY_FULL, "SD NEARLY FULL",      0xffb000u, 0x101010u }, { WARN_BATTERY, "GOGGLES BATTERY", 0xffb000u, 0x101010u },
     };
     static uint32_t px[WARN_CARD_W * WARN_CARD_H];
     static struct { int valid; unsigned warn; int held_s; char toast[48], rec[48]; g3h_params_t main; int mv, mx, my, mw, mh; hud_card_t card; } last;
+    warn &= ~(unsigned)WARN_SIGNAL;     /* for the log only */
     char ht[32];
     warn_held_text(ht, sizeof ht, held_s);
     if (!(warn & WARN_HELD)) held_s = -1;

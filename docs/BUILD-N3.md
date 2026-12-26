@@ -117,7 +117,7 @@ dsp_live=0
 
 What the N3 does with the DSP engine, in order. While pictures come normally, only step 1 can act, and it only shows a warning.
 
-1. **The signal gets weak: WEAK SIGNAL.** Both must be so for 1 s: the picture data's error is above -15 dB, and the best antenna
+1. **The signal gets weak: in the log only (`hud: warnings 0x01`), nothing over the picture.** Both must be so for 1 s: the picture data's error is above -15 dB, and the best antenna
    is less than 8 dB above its own noise. The radio measures that ratio all the time, so no dBm value, transmitter power or
    calibration goes into it. A noisy picture on a strong signal gives no warning. It goes out after 2 s at 10 dB or more, or
    with the error below -16 dB. A lock that goes for moments does not end it; 5 s without a lock, or SIGNAL LOST, does.
@@ -134,7 +134,7 @@ What the N3 does with the DSP engine, in order. While pictures come normally, on
 4. **Back to normal** after three pictures in a row that pass the usual rules.
 5. **Still nothing after 3.5 s:** the picture-lost message (1.5 s on the Goggles 3).
 
-In the log: `hud: warnings 0x01` is WEAK SIGNAL (with the error and the best antenna's ratio); `picture back, ms after the last
+In the log: `hud: warnings 0x01` is a weak signal (with the error and the best antenna's ratio); `picture back, ms after the last
 one: ...` gives the times of a recovery (0: did not happen) and how many damaged pictures were shown; `search for a weak
 signal: N places found, gone there N, already there N` comes when the channel is closed.
 

@@ -133,13 +133,15 @@ int main(void) {
         g3h_update_cache(&c, &p);
         hud_card_t k = warn_card_draw(&c, 0);
         CHECK(k.valid == (p.side != 0) && (!k.valid || (k.px == c.main_px && k.w == c.main_w && k.h == c.main_h && k.x == c.main_x && k.y == c.main_y)));
-        for (unsigned w = 1; w < 64; w++) {
+        k = warn_card_draw(&c, WARN_SIGNAL);        /* for the log only: as with no warning */
+        CHECK(k.valid == (p.side != 0) && (!k.valid || k.px == c.main_px));
+        for (unsigned w = 2; w < 64; w++) {
             const unsigned rec = w & (WARN_NO_REC | WARN_NO_CARD | WARN_FULL | WARN_NEARLY_FULL);
             if (rec & (rec - 1)) continue;      /* one of these at a time */
             k = warn_card_draw(&c, w);
             CHECK(k.valid && k.px != c.main_px && k.x >= 0 && k.y >= 0 && k.x + k.w <= 1920 && k.y + k.h <= 1080);
         }
-        k = warn_card_draw(&c, WARN_SIGNAL);
+        k = warn_card_draw(&c, WARN_LOST);
         int same = 1;
         for (int y = 0; p.side && y < c.main_h; y++)
             same &= !memcmp(k.px + (c.main_y - k.y + y) * k.w + c.main_x - k.x, c.main_px + y * c.main_w, (size_t)c.main_w * 4);
