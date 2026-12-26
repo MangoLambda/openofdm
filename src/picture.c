@@ -162,7 +162,7 @@ static void draw_sample(tg_ui *ui, int x0, int y0, int w, int h, const look_t *l
 }
 
 /* before: the sample as received, to compare */
-static void draw_page(tg_ui *ui, const pic_t *p, int sel, int alone, int before) {
+static void draw_page(tg_ui *ui, const pic_t *p, int sel, const char *back, int before) {
     const int w = CH_POPUP ? 640 : 880, gap = 10, rh = (K_END - K_TOP + gap) / ROWS, h = rh - gap, pad = CH_POPUP ? 20 : 28;
     const int sx = K_X + w + (CH_POPUP ? 36 : 56), sw = K_X + K_W - sx, sh = sw * 9 / 16;
     kit_page(ui, "Picture", "");
@@ -188,7 +188,7 @@ static void draw_page(tg_ui *ui, const pic_t *p, int sel, int alone, int before)
     if (p->failed) kit_wrap(ui, TG_FONT_BODY, sx, y, sw, 2, "Could not be stored.", K_WARN);
     else kit_wrap(ui, TG_FONT_BODY, sx, y, sw, 4, "While watching, push the joystick right to adjust.", K_MUTED);
     char keys[96];
-    snprintf(keys, sizeof keys, "%s|BACK|%s", sel < R_LIVE ? before ? "<>|Change|OK|Show changed" : "<>|Change|OK|Show original" : sel == R_LIVE ? "OK|Open the channel" : "OK|Reset", alone ? "Close" : "Channels");
+    snprintf(keys, sizeof keys, "%s|BACK|%s", sel < R_LIVE ? before ? "<>|Change|OK|Show changed" : "<>|Change|OK|Show original" : sel == R_LIVE ? "OK|Open the channel" : "OK|Reset", back);
     kit_keys(ui, keys);
     tg_ui_present(ui);
 }
@@ -197,7 +197,7 @@ int picture_page(tg_ui *ui, const page_env_t *env) {
     pic_t p;
     int sel = 0, ret = PAGE_LIST, before = 0;
     pic_load(&p, env);
-    draw_page(ui, &p, sel, env->alone, before);
+    draw_page(ui, &p, sel, page_back(env), before);
     for (;;) {
         const int k = tg_ui_key(ui, 1000);
         if (k == TG_UI_EXIT) { ret = PAGE_EXIT; break; }
@@ -211,7 +211,7 @@ int picture_page(tg_ui *ui, const page_env_t *env) {
         else if (k == TG_UI_OK && sel < R_LIVE) before = !was;
         else if (k == TG_UI_OK && sel == R_RESET) pic_preset(&p, LOOK_NATURAL);
         else if (k == TG_UI_OK && sel == R_LIVE) { setenv(OFDM_OVER_ENV, "--picture", 1); ret = PAGE_WATCH; break; }
-        draw_page(ui, &p, sel, env->alone, before);
+        draw_page(ui, &p, sel, page_back(env), before);
     }
     pic_done(&p);
     return ret;

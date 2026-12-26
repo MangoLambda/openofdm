@@ -19,7 +19,10 @@
 typedef struct {
     const char *data_dir;       /* the mod's, "" if there is none */
     int alone;                  /* opened from the mod's settings: BACK closes it, there is no list behind */
+    const char *back;           /* the page BACK goes to, NULL: the list, or none if alone */
 } page_env_t;
+/* What BACK does, in a word */
+static inline const char *page_back(const page_env_t *env) { return env->back ? env->back : env->alone ? "Close" : "Channels"; }
 
 enum {
     PAGE_LIST,                  /* back to the channel list */

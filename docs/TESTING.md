@@ -10,7 +10,7 @@ The steps below are for the Goggles 3. For the Goggles N3 see [BUILD-N3.md](BUIL
 - Goggles 3 need firmware `01.00.1600`. [Install the mod](../README.md#install) into memory only: a restart removes it.
 - Use 720p60, a channel and a power that are allowed where you are, and set **RF Band** to **Wide**.
 - A quad on the bench gets hot: blow air at it, use low power and unplug it between the runs.
-- Set **Settings** to `Advanced` to see all settings. After a change of **Engine**, press **BACK** and open the channel again.
+- Set **Settings > More > Advanced settings** to `Advanced` to see all settings. After a change of **Engine**, press **BACK** and open the channel again.
 - Leave every setting that is not named here at its default.
 
 ## The three setups
@@ -56,7 +56,7 @@ For range and receiver work without flying these goggles: they lie beside you an
 goggles (HDZero with its DVR). Goggles 3 only.
 
 1. Unplug USB: while a computer has the SD card, the goggles cannot write to it.
-2. Settings on Advanced, **IQ → IQ recorder**, pick the channel, OK. The page says `READY`: antenna, gain, level, room on the card.
+2. **Settings → More → IQ** (with Advanced settings), **IQ recorder**, pick the channel, OK. The page says `READY`: antenna, gain, level, room on the card.
    There is no picture, and the channel you last watched stays the one that is resumed.
 3. **OK or Record** starts, the same again stops and saves; repeat as often as you like. While it records the page shows
    the time, size, MB/s and lost samples.
@@ -90,7 +90,7 @@ goggles (HDZero with its DVR). Goggles 3 only.
 Raw samples, telemetry and logs live to a phone or a computer (TGIQ protocol, [`view/iq_capture.h`](../view/iq_capture.h)),
 with an app that speaks it. The client can also fetch the log files of the power-on session.
 
-- Settings on Advanced, **IQ → IQ stream**, pick the channel: no picture; the app can change channel, gain and format.
+- **Settings → More → IQ** (with Advanced settings), **IQ stream**, pick the channel: no picture; the app can change channel, gain and format.
 - **Stream IQ while watching** (settings, Advanced, off by default): the picture stays, the engine is E3T, the app cannot retune.
 - It goes over USB-C. For Wi-Fi set `iq_net=1` in `dev.conf`, only in a network you trust: there is no password.
 - The logs can hold more than radio data (the goggles' system log, device details): look at them before you pass them on.

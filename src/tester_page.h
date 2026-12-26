@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* The page Tester Logs (tester_page.c): in the channel list, and alone from the mod's settings (channels --tester-page) */
+/* The page Tester Logs (tester_page.c): opened from the page Settings, tab More */
 #ifndef OPEN_OFDM_TESTER_PAGE_H
 #define OPEN_OFDM_TESTER_PAGE_H
 #include "pages.h"

@@ -38,6 +38,7 @@ typedef struct {
     osd_src_t   src;
     char        src_is[OSD_NAME_MAX + 8];   /* what src was made for */
     char        note[96], bad[96];      /* the font it is drawn with; one that was refused, and why */
+    const char *back;                   /* where BACK goes, in a word */
     int         crop_x, crop_y;         /* the part that is shown in full size */
 } op_t;
 
@@ -267,8 +268,10 @@ static void draw_page(tg_ui *ui, op_t *p, int sel, int large) {
         if (p->bad[0]) y = kit_wrap(ui, TG_FONT_BODY, sx, y, sw, 3, p->bad, K_WARN) + 8;
         if (p->note[0]) kit_wrap(ui, TG_FONT_BODY, sx, y, sw, 2, p->note, K_MUTED);
     }
-    kit_keys(ui, sel == R_RESET ? "OK|Reset|BACK|Channels" : sel == R_ELEMENTS || sel == R_AREAS ? "OK|Choose|BACK|Channels" :
-                 sel == R_ON || sel == R_OUTLINE ? "OK|On or off|BACK|Channels" : large ? "<>|Change|OK|Zoom out|BACK|Channels" : "<>|Change|OK|Zoom in|BACK|Channels");
+    char keys[96];
+    snprintf(keys, sizeof keys, "%s|BACK|%s", sel == R_RESET ? "OK|Reset" : sel == R_ELEMENTS || sel == R_AREAS ? "OK|Choose" :
+             sel == R_ON || sel == R_OUTLINE ? "OK|On or off" : large ? "<>|Change|OK|Zoom out" : "<>|Change|OK|Zoom in", p->back);
+    kit_keys(ui, keys);
     tg_ui_present(ui);
 }
 
@@ -311,6 +314,7 @@ int osd_page(tg_ui *ui, const page_env_t *env) {
     static op_t p;                      /* large */
     int sel = 0, ret = PAGE_LIST, large = 0;
     op_load(&p, env);
+    p.back = page_back(env);
     draw_page(ui, &p, sel, large);
     for (;;) {
         const int k = tg_ui_key(ui, -1);

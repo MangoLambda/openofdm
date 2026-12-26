@@ -253,7 +253,7 @@ static g3h_cache_t g_cache;
 
 static int g_ui_adv;
 int hud_ui_advanced(void) { return __atomic_load_n(&g_ui_adv, __ATOMIC_RELAXED); }
-void hud_ui_read(const char *config) { __atomic_store_n(&g_ui_adv, conf_is(config, "ui_mode", "Advanced"), __ATOMIC_RELAXED); }
+void hud_ui_read(const char *config) { __atomic_store_n(&g_ui_adv, conf_is(config, "ui_mode", "Advanced") || conf_is(config, "ui_mode", "Full list"), __ATOMIC_RELAXED); }
 
 static uint64_t mono_us(void) {
     struct timespec t;

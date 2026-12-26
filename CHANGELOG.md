@@ -5,9 +5,15 @@ Versions marked `-experimental` are test builds: fly them only where losing the 
 
 ## [Unreleased]
 
-### IQ only on Advanced
+### Settings in tabs
 
-- **IQ recorder and IQ stream are under one row, *IQ*, in the settings on Advanced.** On Simple they are not shown.
+- **All settings are on one page with tabs**: Picture, Radio, OSD & HUD, Recording, Display, More. Open it with *Settings* in the
+  channel list or on the mod's page. Every row says what it does and what its default is.
+- The mod's page in tinkerglass is short now. Its old list of all settings comes back with *Detail* on `Full list`.
+- The channel list's side menu has only Scan, the bands, Settings and Recordings. *Tester Logs* and *IQ* are under
+  *Settings > More*, with Advanced settings on.
+- **The test engines `DSP 16-bit`, `DSP race` and `DSP ultra` can be chosen under *Engine* with Advanced settings only.** One
+  chosen before stays. `DSP (recommended)`, with 8 bits, is the default as before.
 
 ### IQ stream: collect all logs, quiet connections (Spacebug)
 
@@ -53,7 +59,7 @@ Versions marked `-experimental` are test builds: fly them only where losing the 
 
 ### Race engines (Spacebug, #17)
 
-- **New choices under *Engine*: `DSP race` and `DSP ultra`** (Goggles 3, test). Race takes 8 symbols a chunk from the radio
+- **New choices under *Engine*: `DSP race` and `DSP ultra`** (Advanced, Goggles 3, test). Race takes 8 symbols a chunk from the radio
   instead of 32, ultra takes 4, writes rows straight to the panel and keeps the panel's clock in step with the camera. On
   Spacebug's bench (720p60, first change after an LED flash): `DSP (recommended)` 7.69 ms, race 6.77 ms, ultra 5.25 ms, HDZero
   goggles 4.14 ms. Ultra keeps less in reserve, so expect a torn picture now and then. `DSP (recommended)` stays the default.

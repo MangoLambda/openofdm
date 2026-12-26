@@ -107,7 +107,7 @@ static void tp_flip(tp_t *p, int i) {
     }
 }
 
-static void tp_draw(tg_ui *ui, const tp_t *p, int sel) {
+static void tp_draw(tg_ui *ui, const tp_t *p, int sel, const char *back) {
     const int gap = 8, rh = (K_END - K_TOP + gap) / NROW, h = rh - gap, pad = CH_POPUP ? 20 : 28, right = K_X + K_W - pad;
     const int two = h >= tg_ui_line_height(ui, TG_FONT_STRONG) + tg_ui_line_height(ui, TG_FONT_BODY) + 8;
     kit_page(ui, "Tester Logs", p->failed ? "Could not be stored" : "From the next channel opened");
@@ -121,7 +121,9 @@ static void tp_draw(tg_ui *ui, const tp_t *p, int sel) {
         } else kit_text(ui, TG_FONT_STRONG, K_X + pad, kit_mid(ui, TG_FONT_STRONG, y, h), K_W - 2 * pad - 200, ROW[i].label, on ? K_TEXT : K_MUTED);
         kit_switch(ui, right, y, h, p->on[i]);
     }
-    kit_keys(ui, "OK|On or off|BACK|Close");
+    char keys[64];
+    snprintf(keys, sizeof keys, "OK|On or off|BACK|%s", back);
+    kit_keys(ui, keys);
     tg_ui_present(ui);
 }
 
@@ -129,7 +131,7 @@ int tester_page(tg_ui *ui, const page_env_t *env) {
     static tp_t p;
     int sel = 0;
     tp_load(&p, env);
-    tp_draw(ui, &p, sel);
+    tp_draw(ui, &p, sel, page_back(env));
     for (;;) {
         const int k = tg_ui_key(ui, -1);
         if (k == TG_UI_EXIT) return PAGE_EXIT;
@@ -138,6 +140,6 @@ int tester_page(tg_ui *ui, const page_env_t *env) {
         if (k == TG_UI_UP && sel > 0) sel--;
         else if (k == TG_UI_DOWN && sel < NROW - 1) sel++;
         else if (k == TG_UI_OK || k == TG_UI_RIGHT) tp_flip(&p, sel);
-        tp_draw(ui, &p, sel);
+        tp_draw(ui, &p, sel, page_back(env));
     }
 }

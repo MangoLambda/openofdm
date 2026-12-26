@@ -33,7 +33,7 @@
 #include "../view/scan_pick.h"
 #include "testplan.h"
 #include "../view/dev_conf.h"
-#include "tester_page.h"
+#include "settings_page.h"
 #include "../view/camera_view.h"
 
 #define NUM_CH OFDM_NUM_CH
@@ -53,30 +53,23 @@ static const char *const PAGE[2][3][4] = {
 static const int PAGE_COLS[2] = { 3, 2 };
 
 /* The side list, top to bottom: the scan, the band pages, then pages of their own (pages.h), one line each */
-enum { PAGE_RECORDINGS = PAGE_EXIT + 1 };     /* recordings.c, a program of its own, takes over */
-static int recordings_open(tg_ui *ui, const page_env_t *env) { (void)ui; (void)env; return PAGE_RECORDINGS; }
+static int recordings_open(tg_ui *ui, const page_env_t *env) { (void)ui; (void)env; return PAGE_RUN_RECORDINGS; }     /* a program of its own */
+static int settings_open(tg_ui *ui, const page_env_t *env) { return settings_page(ui, env, 0); }
 typedef struct {
     const char *label;
     int     band;       /* the band page it shows in PAGE, 1 on; 0: none */
     page_fn open;       /* the page OK (or RIGHT) opens */
 } side_t;
-#define SIDE_TOP \
-    { "Scan",     0, NULL }, \
-    { "Raceband", 1, NULL }, \
-    { "Lowband",  2, NULL }, \
-    { "Picture",  0, picture_page }, \
-    { "OSD",      0, osd_page }
-static const side_t SIDE_ALL[] = {
-    SIDE_TOP,
-    { "Recordings", 0, recordings_open },       /* on the N3 only with convert= in dev.conf (docs/CONVERT.md) */
-    { "Tester Logs", 0, tester_page },          /* the last line, always */
+/* As few as can be: what else there is to set is in Settings */
+static const side_t SIDE[] = {
+    { "Scan",     0, NULL },
+    { "Raceband", 1, NULL },
+    { "Lowband",  2, NULL },
+    { "Settings", 0, settings_open },
+    { "Recordings", 0, recordings_open },       /* the last one: on the N3 only with convert= in dev.conf (docs/CONVERT.md) */
 };
-static const side_t SIDE_NO_REC[] = { SIDE_TOP, { "Tester Logs", 0, tester_page } };
-#define NSIDE_ALL ((int)(sizeof SIDE_ALL / sizeof SIDE_ALL[0]))
-#define NSIDE_NO_REC ((int)(sizeof SIDE_NO_REC / sizeof SIDE_NO_REC[0]))
-static const side_t *SIDE = TG_CAPS_WIDE ? SIDE_ALL : SIDE_NO_REC;     /* the lines shown */
-static int g_side = TG_CAPS_WIDE ? NSIDE_ALL : NSIDE_NO_REC;            /* how many of them */
-static void side_recordings(int on) { SIDE = on ? SIDE_ALL : SIDE_NO_REC; g_side = on ? NSIDE_ALL : NSIDE_NO_REC; }
+#define NSIDE ((int)(sizeof SIDE / sizeof SIDE[0]))
+static int g_side = TG_CAPS_WIDE ? NSIDE : NSIDE - 1;      /* how many of them are shown */
 static int side_of_band(int page) {
     for (int k = 0; k < g_side; k++) if (SIDE[k].band == page + 1) return k;
     return 0;
@@ -663,38 +656,7 @@ static int tp_step(const char *data_dir, const char *run_dir, int restart) {
     return 1;
 }
 
-/* ---- "IQ" on the mod's settings page: a switch there, since only a setting can be on Advanced alone; it opens this page ---- */
-static void iq_row_off(void) {
-    const char *k[] = { "iq_menu" }, *v[] = { "0" };
-    char bad[TGC_CFG_KEY] = "";
-    if (tgc_cfg_set(tp_mod(), 1, k, v, NULL, bad, sizeof bad) < 0) tgc_log('W', "open_ofdm_channels", "the row IQ stays on: %s", strerror(errno));
-}
-
-/* The console has the buttons until it closes. It ends at SIGTERM as at a long BACK (its changes are stored). The one that
- * holds the popup's lock is asked, and only if it is the console */
-static void console_close(void) {
-    char p[TGC_PATH_MAX], line[256];
-    tgc_join(p, sizeof p, TG_PATH_RUN, TG_FILE_POPUP_LOCK);
-    const int fd = open(p, O_RDONLY | O_CLOEXEC);
-    struct stat st;
-    if (fd < 0) return;
-    if (fstat(fd, &st) == 0 && flock(fd, LOCK_SH | LOCK_NB) != 0) {
-        FILE *f = fopen("/proc/locks", "r");
-        while (f && fgets(line, sizeof line, f)) {
-            int pid = 0;
-            unsigned long long ino = 0;
-            char cp[48], cmd[300] = "";
-            if (sscanf(line, "%*d: FLOCK %*s %*s %d %*x:%*x:%llu", &pid, &ino) != 2 || ino != (unsigned long long)st.st_ino || pid <= 1) continue;
-            snprintf(cp, sizeof cp, "/proc/%d/cmdline", pid);
-            const char *end = tgc_read(cp, cmd, sizeof cmd) > 0 ? strrchr(cmd, '/') : NULL;
-            if (!strcmp(end ? end + 1 : cmd, "settings")) kill((pid_t)pid, SIGTERM);
-        }
-        if (f) fclose(f);
-        for (int i = 0; i < 30 && flock(fd, LOCK_SH | LOCK_NB) != 0; i++) usleep(100 * 1000);
-    }
-    close(fd);
-}
-
+/* ---- IQ: opened from the page Settings, tab More (channels --iq-menu) ---- */
 /* 1: the recorder, 2: the stream, 0: closed. The N3 has no recorder */
 static int iq_page(tg_ui *ui) {
     static const struct { const char *name, *text; int is; } R[] = {
@@ -721,6 +683,34 @@ static int iq_page(tg_ui *ui) {
     }
 }
 
+/* Another start of this program, or Recordings, in place of this one */
+static int run_instead(int what) {
+    char b[256];
+    if (what == PAGE_RUN_RECORDINGS) execl(ofdm_bin(b, sizeof b, "recordings"), "recordings", (char *)NULL);
+    else execl(ofdm_bin(b, sizeof b, "channels"), "channels", what == PAGE_RUN_IQ ? "--iq-menu" : what == PAGE_RUN_PICTURE ? "--picture-page" : "--last", (char *)NULL);
+    return 1;
+}
+
+/* "Settings" on the mod's page in tinkerglass. Over a running picture a screen of its own would lie under the video plane,
+ * never seen: a popup of core.display over all of it then, as the Picture bar. The console that started this may still hold
+ * the popup: tried again for a while, then a screen of its own */
+static int settings_alone(const page_env_t *env) {
+    char analog_dir[TGC_PATH_MAX];
+    tgc_path(analog_dir, sizeof analog_dir, TG_PATH_ANALOG_DIR);
+    const int watching = viewer_runs();
+    tg_ui *ui = NULL;
+    if (CH_POPUP) ui = tg_ui_open_popup("open_ofdm_settings");
+    else if (watching || ofdm_analog_state(analog_dir) != 0)
+        for (int i = 0; i < 15 && !(ui = tg_ui_open_popup_at("open_ofdm_settings", 0, 0, TG_UI_W, TG_UI_H)); i++) usleep(200 * 1000);
+    if (!ui) ui = tg_ui_open("open_ofdm_settings");
+    if (!ui) return 1;
+    tg_ui_key_sounds(ui);
+    const page_env_t alone = { .data_dir = env->data_dir, .alone = 1 };
+    const int r = settings_page(ui, &alone, watching);
+    kit_close(ui);
+    return r == PAGE_LIST || r == PAGE_EXIT ? 0 : run_instead(r);
+}
+
 int main(int argc, char **argv) {
     const char *data_dir = getenv("TG_DATA_DIR");
     /* "Picture and colours" on the mod's settings page: over a running picture the bar, else the page without the list */
@@ -733,28 +723,9 @@ int main(int argc, char **argv) {
         for (int i = 0; i < 10 && (r = picture_bar(&env)) != 0; i++) usleep(200 * 1000);
         return r;
     }
-    if (argc > 1 && !strcmp(argv[1], "--tester-page")) {     /* "Tester Logs" on the mod's settings page: the page alone */
-        /* Over a running picture a screen of its own would lie under the video plane, never seen: a popup of core.display
-         * over all of it then, as the Picture bar. The settings console that started this may still hold the popup: tried
-         * again for a while, then a screen of its own */
-        tg_ui *ui = NULL;
-        if (CH_POPUP) ui = tg_ui_open_popup("open_ofdm_tester");
-        else if (viewer_runs())
-            for (int i = 0; i < 15 && !(ui = tg_ui_open_popup_at("open_ofdm_tester", 0, 0, TG_UI_W, TG_UI_H)); i++) usleep(200 * 1000);
-        if (!ui) ui = tg_ui_open("open_ofdm_tester");
-        if (!ui) return 1;
-        tg_ui_key_sounds(ui);
-        const page_env_t alone = { .data_dir = env.data_dir, .alone = 1 };
-        tester_page(ui, &alone);
-        kit_close(ui);
-        return 0;
-    }
-    const int iq_menu = argc > 1 && !strcmp(argv[1], "--iq-menu");      /* "IQ" on the mod's settings page (entry.c) */
-    if (iq_menu) {
-        g_iq = 1;
-        iq_row_off();
-        console_close();
-    }
+    if (argc > 1 && !strcmp(argv[1], "--settings")) return settings_alone(&env);
+    const int iq_menu = argc > 1 && !strcmp(argv[1], "--iq-menu");
+    if (iq_menu) g_iq = 1;
     int straight = argc > 1 && !strcmp(argv[1], "--last");     /* the last channel, without the list */
     const int next_test = argc > 1 && !strcmp(argv[1], "--next-test"), restart_tests = argc > 1 && !strcmp(argv[1], "--restart-tests");
     char analog_dir[TGC_PATH_MAX];
@@ -785,7 +756,7 @@ int main(int argc, char **argv) {
         char dev_p[300], dev_t[2048], g[16];
         snprintf(dev_p, sizeof dev_p, "%s/%s", data_dir && data_dir[0] ? data_dir : "/tmp", OFDM_DEV_FILE);
         if (tgc_read(dev_p, dev_t, sizeof dev_t) >= 0 && ofdm_conf_value(dev_t, "gain", g, sizeof g)) gain = atoi(g);
-        if (tgc_read(dev_p, dev_t, sizeof dev_t) >= 0 && ofdm_conf_value(dev_t, "convert", g, sizeof g) && g[0]) side_recordings(strcmp(g, "0") != 0);
+        if (tgc_read(dev_p, dev_t, sizeof dev_t) >= 0 && ofdm_conf_value(dev_t, "convert", g, sizeof g) && g[0]) g_side = strcmp(g, "0") ? NSIDE : NSIDE - 1;
     }
     view_t v = { .saved_freq = conf_path[0] ? read_saved_freq(conf_path) : TG_OPEN_OFDM_DEFAULT_FREQ,
                  .gain = gain, .band = band, .total = NUM_CH, .open_found = open_found };
@@ -838,7 +809,8 @@ int main(int argc, char **argv) {
                 if (SIDE[v.side].open) {
                     const int r = SIDE[v.side].open(ui, &env);
                     if (r == PAGE_EXIT) break;
-                    if (r == PAGE_RECORDINGS) { recordings = 1; break; }
+                    if (r == PAGE_RUN_RECORDINGS) { recordings = 1; break; }
+                    if (r == PAGE_RUN_IQ) { kit_close(ui); return run_instead(r); }
                     if (r == PAGE_WATCH && last >= 0) launch = last;
                 } else if (v.side == 0) {
                     if (k == TG_UI_OK && radio_free(analog_dir, ui)) launch = do_scan(ui, &v, rows, scan_path);
