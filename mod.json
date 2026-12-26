@@ -89,7 +89,7 @@
       "label": "DC per radio frame",
       "default": true,
       "live": true,
-      "help": "v3/v4: DC offset removed each radio frame, for weak signals. Retunes.",
+      "help": "v3/v4: for weak signals. Retunes.",
       "when": { "ui_mode": "Full list", "engine": "E3T", "rx": ["v3", "v4"] }
     },
     "diversity": {
@@ -98,8 +98,17 @@
       "default": "Quad (4 antennas)",
       "options": ["Quad (4 antennas)", "Single (strongest)"],
       "live": true,
-      "help": "Quad: the strongest of 4 antennas. Single: the strongest at tune time.",
+      "help": "Quad: the strongest of 4. Single: the strongest at tune time.",
       "when": { "ui_mode": "Full list", "engine": "E3T" }
+    },
+    "side_ant": {
+      "type": "enum",
+      "label": "Side antennas",
+      "default": "Fold-out",
+      "options": ["Fold-out", "Forehead", "Left forehead", "Right forehead"],
+      "live": true,
+      "help": "DSP on G3, next channel open.",
+      "when": { "ui_mode": "Full list" }
     },
     "broken": {
       "type": "enum",
@@ -202,7 +211,7 @@
       "label": "Early display",
       "default": true,
       "live": true,
-      "help": "Each picture before its last rows are written: up to 10 ms less. Off if the bottom tears.",
+      "help": "Up to 10 ms less. Off if the bottom tears.",
       "when": { "ui_mode": "Full list" }
     },
     "match": {
@@ -210,7 +219,7 @@
       "label": "Panel at camera rate",
       "default": true,
       "live": true,
-      "help": "Panel at the camera's 60 Hz: about 6 ms less. Black for a moment when set.",
+      "help": "About 6 ms less. Black for a moment when set.",
       "when": { "ui_mode": "Full list" }
     },
     "panel_follow": {
@@ -250,7 +259,7 @@
       "label": "Record all 60 pictures",
       "default": false,
       "live": true,
-      "help": "With Panel at camera rate: all 60 pictures/s recorded. Not tested.",
+      "help": "All 60 pictures/s recorded. Not tested.",
       "when": { "ui_mode": "Full list", "match": true }
     },
     "rec_times": {
@@ -258,7 +267,7 @@
       "label": "Recordings at true speed",
       "default": false,
       "live": true,
-      "help": "Rewrites finished files' frame times for true-speed play. Hardly tested.",
+      "help": "Corrects finished files' frame times. Hardly tested.",
       "when": { "ui_mode": "Full list" }
     },
     "osd_font": {
@@ -276,7 +285,7 @@
       "default": "Signal and battery",
       "options": ["Off", "Signal and battery", "Recording too"],
       "live": true,
-      "help": "WEAK SIGNAL, SIGNAL LOST, goggles battery; Recording too: NO REC, SD card missing/full.",
+      "help": "Recording too: also NO REC, SD card missing/full.",
       "when": { "ui_mode": "Full list" }
     },
     "iq_live": {
@@ -298,7 +307,7 @@
       "label": "Open what the scan finds",
       "default": false,
       "live": true,
-      "help": "Opens the channel when Scan Now finds one transmitter.",
+      "help": "When Scan Now finds one transmitter.",
       "when": { "ui_mode": "Full list" }
     },
     "hud_vpos": {

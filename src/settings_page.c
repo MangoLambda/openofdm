@@ -18,6 +18,7 @@
 #include <string.h>
 
 #include "tgc.h"
+#include "paths.h"
 #include "settings_page.h"
 #include "osd_page.h"
 #include "tester_page.h"
@@ -26,7 +27,7 @@
 #define VALUES   16
 
 /* When a row is shown */
-enum { ADV = 1, E3T = 2, MATCH = 4, OSD = 8, HUD = 16, RX34 = 32, G3 = 64 };
+enum { ADV = 1, E3T = 2, MATCH = 4, OSD = 8, HUD = 16, RX34 = 32, G3 = 64, DSP = 128 };
 /* What a row without a key opens */
 enum { GO_NONE, GO_PICTURE, GO_OSD, GO_RECORDINGS, GO_LOGS, GO_IQ };
 
@@ -42,12 +43,13 @@ static const srow_t PICTURE[] = {
 };
 static const srow_t RADIO[] = {
     { "engine",     "Engine", "DSP: lowest latency, for most flights. E3T: about 10 ms later, for 540p60. Tests, with Advanced settings: 16-bit with finer samples; race and ultra with still lower latency, Goggles 3 only. The picture is gone for some seconds: never change it in flight.", 0, 0 },
+    { "side_ant",   "Antennas", "The two in the middle are always in use. Left and right use the fold-out antenna or the one in the forehead pad. From the next channel you open.", ADV | G3 | DSP, 0 },
     { "video_mode", "Video mode", "Auto follows the video transmitter. A fixed mode starts sooner.", 0, 0 },
     { "hold",       "On signal loss", "How long the last picture stays with SIGNAL LOST while the goggles search. Then the search page.", 0, 0 },
     { "at_start",   "Resume last channel", "Opens the last channel when the goggles start. Not while Analog has the radio.", 0, 0 },
     { "scan_open",  "Open what the scan finds", "Opens the channel at once when the scan finds a single transmitter.", ADV, 0 },
     { "band",       "RF band", "Auto detects Wide (720p60, 540p90, 1080p30) or Narrow (540p60).", ADV, 0 },
-    { "diversity",  "Antennas", "Only for E3T. Quad: always the strongest of four antennas. Single: the one that was strongest at the start.", ADV | E3T, 0 },
+    { "diversity",  "E3T antennas", "Only for E3T. Quad: always the strongest of four antennas. Single: the one that was strongest at the start.", ADV | E3T, 0 },
     { "rx",         "E3T receiver", "Flown: most flights so far. v3: new gain control, not flown. v4: holds on through short fades.", ADV | E3T, 0 },
     { "dc_frame",   "DC per radio frame", "Takes the DC offset out in every radio frame, for weak signals.", ADV | E3T | RX34, 0 },
 };
@@ -112,6 +114,7 @@ static const char *val(const set_t *s, const char *key) {
 static int shown(const set_t *s, int when) {
     if (when & ADV && (!val(s, "ui_mode")[0] || !strcmp(val(s, "ui_mode"), "Simple"))) return 0;
     if (when & E3T && strcmp(val(s, "engine"), "E3T")) return 0;
+    if (when & DSP && !strcmp(val(s, "engine"), "E3T")) return 0;
     if (when & RX34 && !strcmp(val(s, "rx"), "Flown")) return 0;
     if (when & MATCH && val(s, "match")[0] != '1') return 0;
     if (when & OSD && val(s, "osd")[0] != '1') return 0;
@@ -175,6 +178,55 @@ static void step(set_t *s, int r, int dir) {
     s->dirty_row = r;
 }
 
+/* ---- the antennas' picture ----
+ * assets/the-antennas.raw: "OAP1", width, height (LE16), then twice (every antenna lit; only the two in the middle) 256
+ * colours of 3 bytes and a byte a pixel. The goggles from the front, so the wearer's left is at the right. */
+#define ANT_W 600
+#define ANT_H 340
+static uint32_t *ant_picture(void) {        /* both, one below the other; NULL: none */
+    static uint32_t *px;
+    static int tried;
+    char p[512];
+    uint8_t h[8], pal[768], line[ANT_W];
+    if (tried) return px;
+    tried = 1;
+    FILE *f = fopen(ofdm_file(p, sizeof p, "assets/the-antennas.raw"), "re");
+    if (!f) return NULL;
+    int ok = fread(h, 1, 8, f) == 8 && !memcmp(h, "OAP1", 4) && (h[4] | h[5] << 8) == ANT_W && (h[6] | h[7] << 8) == ANT_H;
+    if (ok) ok = (px = malloc((size_t)ANT_W * ANT_H * 2 * 4)) != NULL;
+    for (int i = 0; ok && i < 2; i++) {
+        ok = fread(pal, 1, sizeof pal, f) == sizeof pal;
+        for (int y = 0; ok && y < ANT_H; y++) {
+            ok = fread(line, 1, ANT_W, f) == ANT_W;
+            for (int x = 0; ok && x < ANT_W; x++) {
+                const uint8_t *c = &pal[line[x] * 3];
+                px[(size_t)(i * ANT_H + y) * ANT_W + (size_t)x] = 0xff000000u | (uint32_t)c[0] << 16 | (uint32_t)c[1] << 8 | c[2];
+            }
+        }
+    }
+    fclose(f);
+    if (!ok) { free(px); px = NULL; }
+    return px;
+}
+/* What is below it: y */
+static int draw_antennas(tg_ui *ui, int x, int y, const char *v) {
+    const uint32_t *const px = ant_picture();
+    const int both = !strcmp(v, "Forehead"), left = both || !strcmp(v, "Left forehead"), right = both || !strcmp(v, "Right forehead");
+    if (!px || x + ANT_W > TG_UI_W || y + ANT_H > TG_UI_H) return y;
+    uint32_t *const out = tg_ui_pixels(ui);
+    for (int l = 0; l < ANT_H; l++)
+        for (int k = 0; k < ANT_W; k++) {
+            const int fore = k >= 160 && k < 440 && l < 90, blade = (k < 125 || k >= 475) && l < 160;     /* where each one is in the picture */
+            const int hb = k < ANT_W / 2 ? right : left, lit = fore ? hb : blade ? !hb : 1;
+            out[(size_t)(y + l) * TG_UI_W + (size_t)(x + k)] = px[(size_t)((lit ? 0 : ANT_H) + l) * ANT_W + (size_t)k];
+        }
+    const int ty = y + ANT_H + 10;
+    kit_text(ui, TG_FONT_BODY, x + 40, ty, ANT_W / 3, "Right", K_TEXT);
+    kit_text(ui, TG_FONT_BODY, x + ANT_W - 40 - kit_w(ui, TG_FONT_BODY, "Left"), ty, ANT_W / 3, "Left", K_TEXT);
+    kit_centre(ui, TG_FONT_BODY, x, ANT_W, ty, "Seen from the front", K_OFF);
+    return ty + 56;
+}
+
 /* ---- the screen ---- */
 #define BAR_H (CH_POPUP ? 64 : 80)
 static void draw_tabs(tg_ui *ui, const set_t *s) {
@@ -217,6 +269,7 @@ static void draw(tg_ui *ui, const set_t *s, const page_env_t *env) {
         const sval_t *v = &s->val[s->tab][row[s->sel]];
         const int busy = s->watching && r->go == GO_IQ;
         int y = kit_wrap(ui, TG_FONT_STRONG, sx, top + 8, sw, 2, r->label, K_TEXT) + 12;
+        if (r->key && !strcmp(r->key, "side_ant")) y = draw_antennas(ui, sx, y, v->v);
         y = kit_wrap(ui, TG_FONT_BODY, sx, y, sw, 10, r->text, K_MUTED) + 20;
         if (busy) kit_wrap(ui, TG_FONT_BODY, sx, y, sw, 2, "Close the picture first.", K_WARN);
         else if (r->key) {

@@ -5,6 +5,12 @@ Versions marked `-experimental` are test builds: fly them only where losing the 
 
 ## [Unreleased]
 
+### Choose your antennas
+
+- **New setting *Antennas*** (Settings > Radio, Advanced, Goggles 3, DSP): the goggles have six antennas for four receivers. The two
+  in the middle are always in use; left and right use the fold-out antenna or the one in the forehead pad. A picture of the
+  goggles shows which ones are in use. It switches on real goggles; what it does for range is not compared yet.
+
 ### Settings in tabs
 
 - **All settings are on one page with tabs**: Picture, Radio, OSD & HUD, Recording, Display, More. Open it with *Settings* in the
@@ -34,8 +40,11 @@ Versions marked `-experimental` are test builds: fly them only where losing the 
   the old behaviour (the phone app up to 1.4.0, scripts that only read) now see status only**: they need to send QUIET 0
   after connecting. Older goggles builds ignore the packet, so a client that sends it works with both.
 
-### 16-bit engine with the extra log
+### 16-bit engine
 
+- **Fixed: `DSP 16-bit (test)` stopped with *Radio restarts* when no picture came within 2 s.** With *Video mode* on `Auto`
+  the search went on to 540p60, which this firmware cannot receive. It stays on the wide band now, and says so when
+  *Video mode* is set to 540p60.
 - **`DSP 16-bit (test)` runs again with `rx_log=1`** (*Radio detail in the log*). There is no 16-bit firmware with the extra
   log, so the usual engine ran instead, and only the log said so. Now 16 bits win and the extra log stays off.
 

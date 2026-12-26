@@ -4472,6 +4472,7 @@ typedef struct {
     const char *ap, *cp, *l1c, *boot, *rpc;     /* l1c: the standalone L1C firmware instead of DJI's */
     int ants;                                   /* 2, or 4: needs l1c, all four antennas at any setting, 27 MS/s only */
     int upstream;                               /* "DSP 4 antennas (upstream)": ofdm_dsp_set_upstream */
+    int wide_only;                              /* the firmware takes 27 MS/s only (fw/ant4u/, fw/ant4w/) */
 } dsp_files_t;
 
 static int dsp_load_files(const dsp_files_t *f) {
@@ -4601,8 +4602,8 @@ static int run_live_dsp(int freq_mhz, int band_sel, int use_nco, int gain_db, in
     hud_start(hud_sample, cfg_path, on_hud_settings);
     osd_skin_start(getenv("TG_DATA_DIR"));
 
-    const int can_narrow_dsp = !(files->ants == 4 && files->upstream);
-    if (band_sel < 0 && can_narrow_dsp && set.video_mode == 5) band = OFDM_BAND_NARROW; /* Video mode = 540p60 starts on 17 MS/s */
+    const int can_narrow_dsp = !(files->ants == 4 && files->wide_only);
+    if (band_sel < 0 && set.video_mode == 5) band = OFDM_BAND_NARROW; /* Video mode = 540p60 starts on 17 MS/s */
     lctx.band = band;
     const char *eng = files->ants == 4 ? "DSP 4 ant." : "DSP";
     char detail[96];
@@ -4610,7 +4611,7 @@ static int run_live_dsp(int freq_mhz, int band_sel, int use_nco, int gain_db, in
     if (!can_narrow_dsp && band == OFDM_BAND_NARROW) {          /* ant4u (upstream 67d9f44) and ant4w (16-bit) are wide only; race ant4 does 17 MS/s */
         fprintf(stderr, "open_ofdm (s2): not started: this 4-antenna image receives the wide band only\n");
         write_home_status("red", "DSP failed", "4 antennas: wide band only", "Failed", 0);
-        draw_status_screen(&lctx, "No narrow band", HUD_RED, "This DSP image receives the wide band only. Set Band to wide, or Engine to DSP (recommended) for 540p60.", NULL);
+        draw_status_screen(&lctx, "No narrow band", HUD_RED, "This engine receives the wide band only. Set Engine to DSP (recommended) for 540p60.", NULL);
         read_for(6000);
         goto out_screen;
     }
@@ -5612,6 +5613,7 @@ int main(int argc, char **argv) {
             files.l1c = l1c_path == l1c_std ? ASSET("l1c_ofdm4.bin") : l1c_path;
             if (rpc_path == rpc_std) files.rpc = fol && ofdm_dsp4_doubts(&set) ? ASSET("dsp_rpc4d.bin") : ASSET("dsp_rpc4.bin");
             if (wide) {
+                files.wide_only = 1;
                 files.l1c = ASSET("l1c_ofdm4w.bin");
                 files.rpc = ofdm_dsp4_doubts(&set) ? ASSET("dsp_rpc4wd.bin") : ASSET("dsp_rpc4w.bin");
                 fprintf(stderr, "open_ofdm (s2): 16-bit samples of all 4 antennas (ant4w/, test)\n");
@@ -5632,7 +5634,7 @@ int main(int argc, char **argv) {
             files.l1c = l1c_path == l1c_std ? ASSET("l1c_ofdm4u.bin") : l1c_path;
             if (rpc_path == rpc_std) files.rpc = ASSET("dsp_rpc4.bin");    /* his dsp/ is unchanged since 8d7c166 */
             files.ants = 4;
-            files.upstream = 1;
+            files.upstream = files.wide_only = 1;
             s2_radio_set_upstream_cal(1);
             fprintf(stderr, "open_ofdm (s2): 4 antennas, upstream's firmware of 67d9f44 unchanged, with its calibration (%s, %s)\n",
                     files.ap, files.cp);
