@@ -464,6 +464,8 @@ int play_main(int argc, char **argv) {
     }
     snprintf(path, sizeof path, "%s/view.lock", run);
     const int lock = open(path, O_CREAT | O_RDWR | O_CLOEXEC, 0666);
+    char mark[300];                                            /* entry.c hides DJI's menu while it is there */
+    snprintf(mark, sizeof mark, "%s/" OFDM_PLAYER_FILE, run);
     w.speed = 100;
     w.rec = malloc(CELLS_REC_MAX);
     w.ahead.rec = malloc(CELLS_REC_MAX);                       /* without them: slower */
@@ -476,11 +478,14 @@ int play_main(int argc, char **argv) {
         if (osd >= 0) w.p.osd = osd;
         if (hide >= 0) { w.p.hide = hide; w.p.cc.whole_rows = hide > 1; }
         fprintf(stderr, "play: OFDM_%04d.cells, %.1f s, %.0f MB\n", number, (double)(w.s.t1 - w.s.t0) * 1e-6, (double)w.s.all * 1e-6);
+        FILE *f = fopen(mark, "we");
+        if (f) { fprintf(f, "%d\n", (int)getpid()); fclose(f); }
         screen_claims_ok = 1;                                  /* keys before the bar is there are not for DJI's UI */
         if (screen_open(PLAY_W, PLAY_H, go_on) == 0) {
             if (bar_start(&w.bar, number) == 0) { r = play(&w, run); bar_stop(&w.bar); }
         }
         screen_close();
+        unlink(mark);
         const double n = w.shown ? w.shown * 1e3 : 1e3;
         fprintf(stderr, "play: %u pictures shown, %u left out; each: read %.1f, cells %.1f, decode %.1f, to the panel %.1f ms\n", w.shown, w.left_out,
                 (double)w.us_read / n, (double)w.p.us_cells / n, (double)w.p.us_rows / n, (double)w.us_out / n);

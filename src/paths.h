@@ -46,6 +46,7 @@ static inline const char *ofdm_view_bin(char *out, size_t n)
 /* Set by a page of the channel list that wants to go on over the live picture ("--picture"): the viewer starts the
  * channel list's program with it once, when the first picture is on the panel */
 #define OFDM_OVER_ENV "OPEN_OFDM_OVER"
+#define OFDM_PLAYER_FILE "playing"          /* in the run directory while a recording plays: the player's pid (view/play.c) */
 #define OFDM_SIDE_ENV "OPEN_OFDM_SIDE"      /* set by Recordings when it goes back to the list: its line is in focus */
 /* Another program of the mod's ("channels"), beside the receiver's */
 static inline const char *ofdm_bin(char *out, size_t n, const char *name)

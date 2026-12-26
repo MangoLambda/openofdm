@@ -5,6 +5,11 @@ Versions marked `-experimental` are test builds: fly them only where losing the 
 
 ## [Unreleased]
 
+### DJI's menu over a recording
+
+- **Fixed: DJI's menu stood over the video** when Recordings was opened through *More > tinkerglass > Mods*. It is hidden while
+  a recording plays and is back afterwards. DJI's warnings still show.
+
 ### No more WEAK SIGNAL over the picture
 
 - **The warning *WEAK SIGNAL* is gone from the picture.** The picture and the HUD's antennas show it already. It stays in the

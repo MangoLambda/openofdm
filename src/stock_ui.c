@@ -4,7 +4,7 @@
  * Hides O4 link/battery/telemetry/obstacle clutter on the stock OSD, drops O4
  * "Connecting to DJI O4 Air Unit" and "Connection failed" messages, keeps the
  * goggles awake (no screensaver), and hides DJI's goggles battery icon ONLY while
- * OpenOFDM's overlay HUD is visible with a valid battery reading.
+ * OpenOFDM's overlay HUD is visible with a valid battery reading. While a recording plays, DJI's menu is hidden too.
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -238,6 +238,58 @@ static void gone_apply(void *root, void *osd, int on)
     }
 }
 
+/* Recordings opened through DJI's menu (More > tinkerglass > Mods): the menu is still open below our page, and the UI's
+ * layer is above the video. While a recording plays, the root's Du* groups are transparent (opacity only, bgsupp.h), but
+ * for the OSD, which gone_apply() clears, DJI's notes and warnings, and the background, which core.display hides. Our own
+ * popup is no Du* class. The pilot's keys go to that popup, so the menu cannot change meanwhile. */
+static const char *const NOT_MENU[] = {
+    "__vmt_DuOSDView", "__vmt_DuOSDOALayer", "__vmt_DuNotificationViewView", "__vmt_DuGlobalDialogsGlobalDialogLayer",
+    "__vmt_DuBackgroundBackgroundLayer",
+};
+#define MENU_MAX 16
+static struct { void *view; bg_supp s; } g_menu[MENU_MAX];
+static int g_nmenu;
+static volatile int g_player;
+
+static int is_menu(void *v)
+{
+    static struct { void *cls; int menu; } known[32];
+    static int n;
+    void *cls = vmt_of(v);
+    for (int i = 0; i < n; i++) if (known[i].cls == cls) return known[i].menu;
+    Dl_info d;
+    const char *name = cls && dladdr(cls, &d) && d.dli_saddr == cls ? d.dli_sname : NULL;
+    int menu = name && !strncmp(name, "__vmt_Du", 8) && is_a(v, g_group_class);
+    for (size_t i = 0; menu && i < sizeof NOT_MENU / sizeof NOT_MENU[0]; i++) if (!strcmp(name, NOT_MENU[i])) menu = 0;
+    if (n < 32) { known[n].cls = cls; known[n++].menu = menu; }
+    if (menu) TG_LOG(H, TG_INFO, "not over a recording: %s", name + 6);
+    return menu;
+}
+
+static void menu_apply(void *root, int on)
+{
+    if (!g_group_class || (!on && !g_nmenu)) return;
+    int seen[MENU_MAX] = { 0 };
+    for (int i = 0, n = U.count(root); i < n; i++) {
+        void *v = U.at(root, i);
+        int k = 0;
+        while (k < g_nmenu && g_menu[k].view != v) k++;
+        if (k == g_nmenu) {
+            if (!on || k == MENU_MAX || !is_menu(v)) continue;
+            g_menu[g_nmenu++] = (typeof(g_menu[0])){ v, { 0, 0 } };
+        }
+        seen[k] = 1;
+        bgsupp_tick(&g_menu[k].s, on, v, U.get_opacity, U.set_opacity);
+    }
+    if (!on) { g_nmenu = 0; return; }
+    for (int k = 0; k < g_nmenu;) {             /* closed by DJI's UI: not touched again */
+        if (seen[k]) k++;
+        else { g_menu[k] = g_menu[--g_nmenu]; seen[k] = seen[g_nmenu]; }
+    }
+}
+
+void ofdm_stock_ui_player(int on) { __atomic_store_n(&g_player, on, __ATOMIC_RELAXED); }
+
 enum { ACTIVE = 0, SCREENSAVER = 1, BUSY = 3, AWAY = 4 };
 static void stay_awake(int on)
 {
@@ -265,6 +317,7 @@ static void apply(void *arg)
     const int on = ofdm_stock_ui_active();
     void *osd = root ? child(root, U.osd, 0) : NULL;
     stay_awake(on);
+    if (root) menu_apply(root, on && __atomic_load_n(&g_player, __ATOMIC_RELAXED));
     if (osd) {
         void *indicators = child(child(osd, U.record, 0), U.indicators, 0);
         if (g_group_class) gone_apply(root, osd, on);
@@ -287,7 +340,7 @@ static void apply(void *arg)
             TG_LOG(H, TG_INFO, "the stock UI's O4 parts are %s", on ? "hidden" : "back");
             was = on;
         }
-        if (!on && !g_batt.s.suppressed && !g_card.s.suppressed && !g_rec_card.s.suppressed && !g_ngone && !g_fed)
+        if (!on && !g_batt.s.suppressed && !g_card.s.suppressed && !g_rec_card.s.suppressed && !g_ngone && !g_nmenu && !g_fed)
             __atomic_store_n(&g_settled, 1, __ATOMIC_RELAXED);
     }
     __atomic_store_n(&g_pending, 0, __ATOMIC_RELEASE);

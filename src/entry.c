@@ -21,6 +21,7 @@
 #include "tg_open_ofdm_contract.h"
 #include "clip_poll.h"
 #include "stock_ui.h"
+#include "paths.h"
 #include "aircraft.h"
 #include "record.h"
 #include "see_through.h"
@@ -30,7 +31,7 @@
 TG_MOD("open_ofdm");
 
 static const tg_host *g_host;
-static char g_lock[256], g_status[256], g_opened[256], g_log[256], g_restart[256];
+static char g_lock[256], g_status[256], g_opened[256], g_log[256], g_restart[256], g_player[256];
 
 static int view_running(void) {
     if (!g_lock[0]) return 0;
@@ -39,6 +40,23 @@ static int view_running(void) {
     int held = flock(fd, LOCK_SH | LOCK_NB) != 0;
     close(fd);
     return held;
+}
+
+/* Is it a recording that plays (view/play.c)? Its file holds its pid; one left by a crash is another program's by now */
+static int player_running(void) {
+    char b[80] = "";
+    int fd = g_player[0] ? open(g_player, O_RDONLY | O_CLOEXEC) : -1;
+    if (fd < 0) return 0;
+    ssize_t n = read(fd, b, 15);
+    close(fd);
+    const int pid = n > 0 ? atoi(b) : 0;
+    if (pid <= 0) return 0;
+    snprintf(b, sizeof b, "/proc/%d/cmdline", pid);
+    if ((fd = open(b, O_RDONLY | O_CLOEXEC)) < 0) return 0;
+    memset(b, 0, sizeof b);
+    n = read(fd, b, sizeof b - 1);
+    close(fd);
+    return n > 0 && !strcmp(b + strlen(b) + 1, "play");
 }
 
 /* The battery the overlay shows; *record: the pilot's switch, -1 not known; *refresh: the panel's, us, 0 not known;
@@ -177,6 +195,7 @@ static void *worker(void *arg) {
         const int on = view_running();
         int sw = -1, refresh = 0, live = 0;
         const int batt = on ? read_hud_battery(&sw, &refresh, &live) : 0;
+        ofdm_stock_ui_player(on && player_running());
         ofdm_stock_ui_set(on, batt);
         ofdm_record_live(live);
         ofdm_record_step(on, sw, refresh);
@@ -195,6 +214,7 @@ int tg_mod_init(const tg_host *h) {
     if (h->path(TG_PATH_KIND_RUN, NULL, run, sizeof run) > 0) {
         snprintf(g_lock, sizeof g_lock, "%s/view.lock", run);
         snprintf(g_status, sizeof g_status, "%s/status", run);
+        snprintf(g_player, sizeof g_player, "%s/" OFDM_PLAYER_FILE, run);
         snprintf(g_log, sizeof g_log, "%s/%s", run, TG_OPEN_OFDM_LOG_FILE);
         snprintf(g_restart, sizeof g_restart, "%s/engine-restart", run);
         unlink(g_restart);                  /* left by a view before the UI started again */
