@@ -259,7 +259,8 @@ static int is_menu(void *v)
     for (int i = 0; i < n; i++) if (known[i].cls == cls) return known[i].menu;
     Dl_info d;
     const char *name = cls && dladdr(cls, &d) && d.dli_saddr == cls ? d.dli_sname : NULL;
-    int menu = name && !strncmp(name, "__vmt_Du", 8) && is_a(v, g_group_class);
+    /* the menu itself (DuThemedControlsMainMenu) is in a plain MxLayerLayer of the root, not in a Du* view */
+    int menu = name && (!strncmp(name, "__vmt_Du", 8) || !strcmp(name, "__vmt_MxLayerLayer")) && is_a(v, g_group_class);
     for (size_t i = 0; menu && i < sizeof NOT_MENU / sizeof NOT_MENU[0]; i++) if (!strcmp(name, NOT_MENU[i])) menu = 0;
     if (n < 32) { known[n].cls = cls; known[n++].menu = menu; }
     if (menu) TG_LOG(H, TG_INFO, "not over a recording: %s", name + 6);

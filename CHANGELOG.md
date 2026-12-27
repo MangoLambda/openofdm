@@ -7,8 +7,8 @@ Versions marked `-experimental` are test builds: fly them only where losing the 
 
 ### DJI's menu over a recording
 
-- **Not solved yet: DJI's menu can stand over the video** when Recordings was opened through *More > tinkerglass > Mods*. A first
-  fix is in, but the menu still shows on real goggles.
+- **DJI's menu is hidden while a recording plays.** It stood over the video when Recordings was opened through
+  *More > tinkerglass > Mods*. It is back afterwards, and DJI's warnings still show.
 
 ### Betaflight's font is the default
 
