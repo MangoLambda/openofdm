@@ -39,7 +39,7 @@ static inline void osd_burn_make(osd_burn_t *b, int w, int h, int cols, int rows
             free(t);
         }
     }
-    if (!src.lum && osd_src_builtin(&src, 0) < 0) return;               /* the plain letters */
+    if (!src.lum && osd_src_builtin(&src, chars, 0) < 0) return;               /* the plain letters */
     const osd_geom_t g = osd_geom(w, h, cols, rows, &b->skin.look);
     (void)osd_sheet_make(&b->skin.sheet, &src, g.cw, g.ch, osd_luma(&b->skin.look), b->skin.look.outline);
     osd_src_free(&src);

@@ -146,7 +146,7 @@ static void look_once(osd_worker_t *k) {
     if (chars && size) {
         const osd_geom_t g = osd_geom((int)(size >> 48), (int)(size >> 32 & 0xffff), (int)(size >> 16 & 0xffff), (int)(size & 0xffff), &k->look);
         osd_src_t own = { 0 };
-        const osd_src_t *src = k->file.lum ? &k->file : osd_src_builtin(&own, !bf) == 0 ? &own : NULL;
+        const osd_src_t *src = k->file.lum ? &k->file : osd_src_builtin(&own, chars, !bf) == 0 ? &own : NULL;
         if (src && osd_sheet_make(&fresh->sheet, src, g.cw, g.ch, osd_luma(&k->look), k->look.outline) < 0)
             fprintf(stderr, "open_ofdm: OSD characters of %dx%d cannot be made: the plain letters\n", g.cw, g.ch);
         osd_src_free(&own);

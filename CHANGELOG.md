@@ -10,6 +10,12 @@ Versions marked `-experimental` are test builds: fly them only where losing the 
 - **Fixed: DJI's menu stood over the video** when Recordings was opened through *More > tinkerglass > Mods*. It is hidden while
   a recording plays and is back afterwards. DJI's warnings still show.
 
+### Betaflight's font is the default
+
+- **The OSD shows Betaflight's letters and symbols** (battery, arrows, units) unless you choose other *OSD characters*. Before, it
+  was *Letters only*. A choice you made stays.
+- **Six more fonts** to choose from, all Betaflight's own: *Bold*, *Extra large*, *Clarity*, *Digital*, *Impact*, *Italic*.
+
 ### No more WEAK SIGNAL over the picture
 
 - **The warning *WEAK SIGNAL* is gone from the picture.** The picture and the HUD's antennas show it already. It stays in the

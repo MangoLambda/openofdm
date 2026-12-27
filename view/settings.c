@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "settings.h"
+#include "osd_fonts.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -44,7 +45,7 @@ static const char *const ENGINE[] = { "E3T", "DSP", "DSP 4 antennas", "DSP 4 ant
 #define ENGINE_MENU_RACE  "DSP race"     /* DSP 4 antennas, race: 8-symbol chunks, panel_90, panel_rows (G3, test) */
 #define ENGINE_MENU_ULTRA "DSP ultra"    /* race and 4-symbol chunks, direct, pll_lock, inline_row */
 static const char *const RX[] = { "Flown", "v3", "v4", NULL };
-static const char *const OSD_FONT[] = { "Letters only", "With symbols", "Betaflight font", "Font from SD card", NULL };
+static const char *const OSD_FONT[] = { OSD_FONT_LABELS, NULL };
 static const char *const WARNINGS[] = { "Off", "Signal and battery", "Recording too", NULL };
 static const char *const C2D[] = { "Off", "4 strips", "9 strips", "15 strips", NULL };
 static const int C2D_STRIPS[] = { 0, 4, 9, 15 };
@@ -90,7 +91,7 @@ void ofdm_settings_read(const char *path, ofdm_settings_t *s) {
     s->engine = OFDM_ENGINE_DSP4;
     s->bits16 = 0;
     s->osd = 1;
-    s->osd_font = 0;
+    s->osd_font = OSD_FONT_ALL;
     s->warnings = 1;    /* Signal and battery */
     s->hud_side = 3;    /* Center */
     s->hud_vpos = 2;    /* Top */

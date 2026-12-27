@@ -40,7 +40,7 @@ static size_t font(uint8_t **out, int gw, int gh, int rim, int bg) {
 int main(void) {
     osd_src_t s;
     osd_sheet_t t;
-    CHECK(osd_src_builtin(&s, 0) == 0 && osd_sheet_make(&t, &s, 36, 54, 235, 1) == 0);
+    CHECK(osd_src_builtin(&s, OSD_FONT_ALL, 0) == 0 && osd_sheet_make(&t, &s, 36, 54, 235, 1) == 0);
     CHECK(!osd_sheet_shows(&t, ' '));
     static const uint8_t must[] = { 'A', 'z', '0', 0x01, 0x04, 0x06, 0x07, 0x0C, 0x0E, 0x60, 0x68, 0x6C, 0x70, 0x72, 0x73, 0x74, 0x7A, 0x7B, 0x80, 0x88, 0x90, 0x96, 0x97, 0x9A, 0x9B, 0x9C };
     for (size_t i = 0; i < sizeof must; i++) CHECK(osd_sheet_shows(&t, must[i]));
@@ -56,7 +56,7 @@ int main(void) {
     /* exactly three times the font's size (53x20 cells): the middle of every dot is what the font says; clear stays */
     for (int c = 0; c < 256; c++) osd_sheet_draw(&t, a[0], W, H, W, (c % 53) * 36, (c / 53) * 54, (uint16_t)c);
     for (int c = 0; c < 256; c++) for (int y = 0; y < 18; y++) for (int x = 0; x < 12; x++) {
-        const int d = osd_font_dot(c, x, y), is = a[(c / 53) * 54 + y * 3 + 1][(c % 53) * 36 + x * 3 + 1];
+        const int d = osd_font_dot(0, c, x, y), is = a[(c / 53) * 54 + y * 3 + 1][(c % 53) * 36 + x * 3 + 1];
         wrong += d == 2 ? is < 225 : d == 0 ? is > 26 : is != 100;
     }
     CHECK(wrong == 0);
@@ -72,7 +72,7 @@ int main(void) {
     osd_sheet_free(&t); osd_src_free(&s);
 
     /* another flight controller's: only the text, which is the same everywhere */
-    CHECK(osd_src_builtin(&s, 1) == 0 && s.at['A'] >= 0 && s.at['_'] >= 0 && s.at[0x90] < 0 && s.at[0x01] < 0 && s.at[0x60] < 0);
+    CHECK(osd_src_builtin(&s, OSD_FONT_ALL, 1) == 0 && s.at['A'] >= 0 && s.at['_'] >= 0 && s.at[0x90] < 0 && s.at[0x01] < 0 && s.at[0x60] < 0);
 
     /* the sizes there are, and wild ones: never outside the picture (for the address sanitizer) */
     static const int size[][4] = { {1920,1080,50,18}, {1920,1080,53,20}, {960,720,50,18}, {720,536,50,18}, {1440,1080,53,20}, {40,40,50,18}, {1920,1080,10,5}, {1920,1080,30,16} };
@@ -89,13 +89,13 @@ int main(void) {
     }
 
     /* darker, and without the edge: the white as told, nothing black, and what is clear stays clear */
-    osd_src_free(&s); osd_src_builtin(&s, 0);
+    osd_src_free(&s); osd_src_builtin(&s, OSD_FONT_ALL, 0);
     CHECK(osd_sheet_make(&t, &s, 36, 54, 125, 0) == 0);
     memset(a, 100, sizeof a);
     for (int c = 0; c < 256; c++) osd_sheet_draw(&t, a[0], W, H, W, (c % 53) * 36, (c / 53) * 54, (uint16_t)c);
     for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) wrong += a[y][x] < 99 || a[y][x] > 125;
     for (int y = 0; y < 18; y++) for (int x = 0; x < 12; x++)
-        wrong += osd_font_dot('A', x, y) == 2 && a['A' / 53 * 54 + y * 3 + 1]['A' % 53 * 36 + x * 3 + 1] < 118;
+        wrong += osd_font_dot(0, 'A', x, y) == 2 && a['A' / 53 * 54 + y * 3 + 1]['A' % 53 * 36 + x * 3 + 1] < 118;
     CHECK(wrong == 0);
     osd_sheet_free(&t); osd_src_free(&s);
 
@@ -164,6 +164,16 @@ int main(void) {
     CHECK(osd_font_names(OSD_FC('E','M','U','F'), "../x.bmp", f) == 5 && !strcmp(f[0], "EMUF_FHD_000.bmp") && !strcmp(f[3], "BTFL_000.bmp"));
     CHECK(osd_font_names(OSD_FC('E','M','U','F'), "a.bmp", f) == OSD_FONT_TRIES);
     CHECK(!osd_font_name_ok("._BTFL_000.bmp") && !osd_font_name_ok("a.png") && !osd_font_name_ok(".bmp") && !osd_font_name_ok("a\\b.bmp"));
+    /* every built-in font has letters, digits and the symbols, and is another one */
+    for (int f = OSD_FONT_ALL; f < OSD_FONT_FILE; f++) {
+        osd_src_t q;
+        CHECK(osd_src_builtin(&q, f, 0) == 0 && q.at['A'] >= 0 && q.at['0'] >= 0 && q.at[0x90] >= 0 && q.at[0x01] >= 0 && q.at[0x60] >= 0);
+        for (int g = OSD_FONT_ALL; g < f; g++) CHECK(memcmp(OSD_FONT_BF[f - OSD_FONT_ALL]['A'], OSD_FONT_BF[g - OSD_FONT_ALL]['A'], 54));
+        osd_src_free(&q);
+    }
+    static const char *const labels[] = { OSD_FONT_LABELS };
+    CHECK(sizeof OSD_FONT_BF / sizeof *OSD_FONT_BF == OSD_FONTS_BF);
+    CHECK(sizeof labels / sizeof *labels == OSD_FONT_FILE + 1 && !strcmp(labels[OSD_FONT_FILE], "Font from SD card"));
     printf("osd_font: %s\n", fails ? "FAIL" : "ok");
     return fails != 0;
 }

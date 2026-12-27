@@ -17,8 +17,7 @@
 #include <arm_neon.h>
 #endif
 #include "osd_font_bf.h"
-
-enum { OSD_FONT_NONE, OSD_FONT_SYMBOLS, OSD_FONT_ALL, OSD_FONT_FILE };  /* the setting; symbols: what the plain letters do not have */
+#include "osd_fonts.h"
 
 #define OSD_CHARS 512                   /* two pages of 256: the data link has 9 bits a character */
 #define OSD_CELL_W 64                   /* the largest cell: 1920x1080 in 50x18 is 38x60 */
@@ -43,14 +42,15 @@ typedef struct {
 static inline void osd_src_free(osd_src_t *s) { free(s->lum); free(s->ink); memset(s, 0, sizeof *s); }
 static inline void osd_sheet_free(osd_sheet_t *s) { free(s->px); memset(s, 0, sizeof *s); }
 
-static inline int osd_font_dot(int c, int x, int y) {       /* 0 black, 2 white, 1 and 3 clear */
-    return OSD_FONT_BF[c][(y * 12 + x) >> 2] >> (6 - 2 * (x & 3)) & 3;
+static inline int osd_font_dot(int f, int c, int x, int y) {       /* 0 black, 2 white, 1 and 3 clear */
+    return OSD_FONT_BF[f][c][(y * 12 + x) >> 2] >> (6 - 2 * (x & 3)) & 3;
 }
 
-/* Betaflight's font. It has one page: of the second (256..511) it knows nothing, and the character of the same number on
+/* Betaflight's font for the setting chars (its first one where that is none of them). It has one page: of the second (256..511) it knows nothing, and the character of the same number on
  * the first is another symbol. text_only: for a flight controller whose symbols are others (INAV, ArduPilot), only what
  * is the same everywhere, ' ' to '_'. 0, or -1 without memory */
-static inline int osd_src_builtin(osd_src_t *s, int text_only) {
+static inline int osd_src_builtin(osd_src_t *s, int chars, int text_only) {
+    const int f = chars > OSD_FONT_ALL && chars < OSD_FONT_FILE ? chars - OSD_FONT_ALL : 0;
     memset(s, 0, sizeof *s);
     s->gw = 12; s->gh = 18; s->two_tone = 1;
     for (int v = 0; v < OSD_CHARS; v++) s->at[v] = -1;
@@ -62,7 +62,7 @@ static inline int osd_src_builtin(osd_src_t *s, int text_only) {
         uint8_t *l = s->lum + s->n * 216, *k = s->ink + s->n * 216;
         int any = 0;
         for (int i = 0; i < 216; i++) {
-            const int d = osd_font_dot(v, i % 12, i / 12);
+            const int d = osd_font_dot(f, v, i % 12, i / 12);
             l[i] = d == 2 ? 255 : 0;
             k[i] = d == 2 || d == 0 ? 255 : 0;
             any |= k[i];

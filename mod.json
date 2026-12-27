@@ -14,8 +14,8 @@
   ],
   "license": "AGPL-3.0-or-later",
   "links": {
-    "source": "https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm",
-    "issues": "https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/issues"
+    "source": "https://github.com/OpenOFDM/openofdm",
+    "issues": "https://github.com/OpenOFDM/openofdm/issues"
   },
   "platforms": { "zv902": "1.0.1600", "zv300": "1.0.900" },
   "default": false,
@@ -273,10 +273,10 @@
     "osd_font": {
       "type": "enum",
       "label": "OSD characters",
-      "default": "Letters only",
-      "options": ["Letters only", "With symbols", "Betaflight font", "Font from SD card"],
+      "default": "Betaflight font",
+      "options": ["Letters only", "With symbols", "Betaflight font", "Bold", "Extra large", "Clarity", "Digital", "Impact", "Italic", "Font from SD card"],
       "live": true,
-      "help": "With symbols: Betaflight's signs too. SD card: HDZero BMP fonts in OpenOFDM/fonts.",
+      "help": "SD card: HDZero BMP fonts in OpenOFDM/fonts.",
       "when": { "ui_mode": "Full list", "osd": true }
     },
     "warnings": {

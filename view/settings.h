@@ -53,7 +53,7 @@ typedef struct {
     int panel_90;   /* with match: 540p90 / 540p90 crop get the camera's 90 Hz rate (gl_can, default 1 on Goggles 3) */
     int panel_follow; /* with match: the panel's clock follows the camera (gl_follow, trim.h); the menu only, not dev.conf. Read once, at the start.
                      * Not used while pll_lock has the clock */
-    int osd_font;   /* OSD_FONT_* (osd_font.h): 1 = Betaflight's symbols, 2 = its letters too, 3 = the SD card's font */
+    int osd_font;   /* OSD_FONT_* (osd_font.h): 1 = Betaflight's symbols, 2.. = its letters too, last = the SD card's */
     int warnings;   /* WARNINGS_* (hud_warn.h) */
     int rec_switch; /* 1 = the OSD's "&0".."&9" is the pilot's record switch (always, but dev.conf rec_switch=0) */
     int recording;  /* OFDM_REC_* (rec_mode.h): what the Record button and the switch start */

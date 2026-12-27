@@ -136,7 +136,7 @@ int main(void) {
     l = now(); CHECK(l.areas == (2 | 1 << 8));
     /* reset: all of the file and the characters; on or off stays */
     page("ddddddddddrlb"); CHECK(now().areas);
-    page("ddddddddddob"); l = now(); CHECK(!memcmp(&l, &normal, sizeof l) && !strcmp(g_font, "Letters only"));
+    page("ddddddddddob"); l = now(); CHECK(!memcmp(&l, &normal, sizeof l) && !strcmp(g_font, "Betaflight font"));
 
     /* a setting that is refused is said */
     static op_t o;

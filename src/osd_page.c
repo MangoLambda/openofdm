@@ -19,9 +19,9 @@
 #include "../view/osd_card.h"
 #include "../view/osd_draw.h"
 
-static const char *const CHARS[] = { "Letters only", "With symbols", "Betaflight font", "Font from SD card" };     /* mod.json */
-#define NCHARS 4
-#define CHARS_NORMAL 0                  /* mod.json's default */
+static const char *const CHARS[] = { OSD_FONT_LABELS };
+#define NCHARS (OSD_FONT_FILE + 1)
+#define CHARS_NORMAL OSD_FONT_ALL       /* mod.json's default */
 static const char *const EL_LABEL[OSD_EL_COUNT] = { "Satellites", "GPS position", "Altitude", "Home distance", "Home arrow", "Speed",
     "Distance flown", "Battery voltage", "Current", "mAh used", "Timers", "Link quality", "RSSI" };
 #define FONTS_MAX 64
@@ -183,7 +183,7 @@ static void sample_grid(ofdm_osd_t *o) {
 /* The font the sample is drawn with; read again only when another is asked for */
 static void sample_font(op_t *p) {
     char want[sizeof p->src_is], names[OSD_FONT_TRIES][OSD_NAME_MAX];
-    snprintf(want, sizeof want, "%d/%s", p->chars == OSD_FONT_FILE, p->chars == OSD_FONT_FILE ? p->look.font : "");
+    snprintf(want, sizeof want, "%d/%s", p->chars, p->chars == OSD_FONT_FILE ? p->look.font : "");
     if (!strcmp(want, p->src_is)) return;
     snprintf(p->src_is, sizeof p->src_is, "%s", want);
     osd_src_free(&p->src);
@@ -204,7 +204,7 @@ static void sample_font(op_t *p) {
         }
         snprintf(p->note, sizeof p->note, there ? "No font for it on the card: built-in" : "No SD card: built-in font");
     }
-    if (osd_src_builtin(&p->src, 0) < 0) p->src_is[0] = 0;
+    if (osd_src_builtin(&p->src, p->chars, 0) < 0) p->src_is[0] = 0;
 }
 
 /* The whole picture with the OSD, w wide; or, large, the part of it that p->crop_* say, as large as in the goggles */
