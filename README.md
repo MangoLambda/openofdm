@@ -4,7 +4,7 @@
 
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/6zQ3ApQqKN)
 
-<a href="https://openofdm.org"><img src="docs/media/readme/flight.jpg" alt="A city at dusk from the drone, recorded with OpenOFDM on DJI Goggles 3"></a>
+<a href="https://openofdm.org"><img src="docs/media/readme/flight.jpg" alt="A city at dusk from the drone with the OSD, recorded with OpenOFDM on DJI Goggles 3"></a>
 
 *A real flight, recorded with OpenOFDM on Goggles 3.*
 
