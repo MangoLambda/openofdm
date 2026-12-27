@@ -95,17 +95,17 @@ All changes: [CHANGELOG.md](CHANGELOG.md)
 **Where it comes from**
 
 - **[yi5 / 0x796935](https://github.com/0x796935)**: started this mod and wrote the E3T engine.
-- **[earlynerd](https://github.com/earlynerd)**: the DSP engine with all 4 antennas, reception and recovery, 16-bit samples ([#14](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/14)). This repository comes from [their fork](https://github.com/earlynerd/tinkerglass-mod-open-ofdm).
+- **[earlynerd](https://github.com/earlynerd)**: the DSP engine with all 4 antennas, reception and recovery, 16-bit samples, interference rejection ([#14](https://github.com/OpenOFDM/openofdm/pull/14), [#19](https://github.com/OpenOFDM/openofdm/pull/19), [#20](https://github.com/OpenOFDM/openofdm/pull/20)). This repository comes from [their fork](https://github.com/earlynerd/tinkerglass-mod-open-ofdm).
 
 **Contributors**
 
-- **[Spacebug](https://github.com/SpaceBug199)**: [early HDZero video on Goggles 3](https://www.reddit.com/r/hackg3/comments/1ym4q04/), radio and panel fixes, latency benches, IQ stream ([#1](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/1), [#13](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/13)).
-- **[DoTheDIY](https://github.com/apoorv1in)**: the Goggles N3 port and its test flights ([#3](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/3), [#5](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/5), [#6](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/6), [#11](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/11), [#12](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/12)).
-- **[j4sper](https://github.com/j4sper-FPV)**: switch from Analog, display resync, menu and log improvements, a lot of testing on G3 and N3 ([#2](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/2), [#7](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/7), [#15](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/15), [#16](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/16)).
-- **[koorya](https://github.com/koorya)**: brought the Analog mod's panel clock sync to OpenOFDM, [latency measurements](https://lab.kdf.kz/).
+- **[Spacebug](https://github.com/SpaceBug199)**: the big latency improvements: the engines *DSP race* and *DSP ultra* ([#17](https://github.com/OpenOFDM/openofdm/pull/17), [#21](https://github.com/OpenOFDM/openofdm/pull/21), [#22](https://github.com/OpenOFDM/openofdm/pull/22)), and the benches that measure them, [early HDZero video on Goggles 3](https://www.reddit.com/r/hackg3/comments/1ym4q04/), radio and panel fixes ([#1](https://github.com/OpenOFDM/openofdm/pull/1)), IQ stream and tester logs ([#13](https://github.com/OpenOFDM/openofdm/pull/13), [#18](https://github.com/OpenOFDM/openofdm/pull/18), [#23](https://github.com/OpenOFDM/openofdm/pull/23)).
+- **[DoTheDIY](https://github.com/apoorv1in)**: the Goggles N3 port and its test flights ([#3](https://github.com/OpenOFDM/openofdm/pull/3), [#5](https://github.com/OpenOFDM/openofdm/pull/5), [#6](https://github.com/OpenOFDM/openofdm/pull/6), [#11](https://github.com/OpenOFDM/openofdm/pull/11), [#12](https://github.com/OpenOFDM/openofdm/pull/12)).
+- **[j4sper](https://github.com/j4sper-FPV)**: switch from Analog, display resync, menu and log improvements, website texts, a lot of testing on G3 and N3 ([#2](https://github.com/OpenOFDM/openofdm/pull/2), [#7](https://github.com/OpenOFDM/openofdm/pull/7), [#15](https://github.com/OpenOFDM/openofdm/pull/15), [#16](https://github.com/OpenOFDM/openofdm/pull/16)).
+- **[koorya](https://github.com/koorya)**: found the panel's clock drift and brought the Analog mod's clock sync to OpenOFDM, [latency measurements](https://lab.kdf.kz/).
 - **[FLORIANSV35](https://github.com/FLORIANSV35)**: the OPENOFDM row in *Select Aircraft*.
-- **[basil2fxs](https://github.com/basil2fxs)**: fuzz tests, binary check, resampler fixes ([#8](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/pull/8)).
-- **Testing and feedback:** laker, Mad, theyamasaur, Harddrive, poopee256, caakkcne, fpv_am, nemanjan00, theone and everyone else on [Discord](https://discord.gg/6zQ3ApQqKN).
+- **[basil2fxs](https://github.com/basil2fxs)**: fuzz tests, binary check, resampler fixes ([#8](https://github.com/OpenOFDM/openofdm/pull/8)), latency simulation ([#9](https://github.com/OpenOFDM/openofdm/issues/9)).
+- **Testing and feedback:** laker, Mad, Kleki, theyamasaur, Harddrive, poopee256, caakkcne, fpv_am, nemanjan00, theone and everyone else on [Discord](https://discord.gg/6zQ3ApQqKN).
 
 <details>
 <summary><b>Built on</b></summary>
