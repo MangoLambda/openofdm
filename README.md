@@ -77,8 +77,6 @@ Press **Record** while you watch (**OK** on the N3). It takes about 620 MB a min
 
 ## What's new in v0.2.4
 
-*Not released yet. The catalog still has v0.2.3. To try it, choose **dev** on the website (may be older than this list) or [build it](docs/INSTALL.md#c-try-the-dev-branch).*
-
 - **New pages:** Recordings, OSD, Picture, and all settings in tabs.
 - **Choose your antennas** (Goggles 3, DSP engine): left and right, fold-out or forehead, with a picture. Range not compared yet. Set **Settings → More → Advanced settings** to `Advanced`, then open **Radio → Antennas**.
 - **No more WEAK SIGNAL** over the picture.

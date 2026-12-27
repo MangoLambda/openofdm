@@ -3,7 +3,7 @@
 All notable changes to OpenOFDM. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions marked `-experimental` are test builds: fly them only where losing the picture is safe.
 
-## [v0.2.4] – recordings on the goggles, settings in tabs, choose your antennas (not released yet)
+## [v0.2.4] – recordings on the goggles, settings in tabs, choose your antennas
 
 ### DJI's menu over a recording
 
