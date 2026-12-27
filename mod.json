@@ -3,7 +3,7 @@
   "sdk": "^1.5.0",
   "id": "open_ofdm",
   "name": "OpenOFDM",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "summary": "OpenOFDM 5.8 GHz digital FPV receiver using the goggles' own Sparrow2 radio.",
   "description": "Receives 5.8 GHz OFDM with the built-in Sparrow2 on Goggles 3 (01.00.1600) and N3 (01.00.0900, extremely experimental). DSP by earlynerd, E3T by yi5 (0x796935), based on fpvDROID/kepyur and OpenDJI/tinkerglass.",
   "authors": [
@@ -27,7 +27,7 @@
     "uses RIGHT for picture settings, and held for a display resync (off by default)",
     "hides stock link messages, keeps the goggles awake and caches background-clip polls while running",
     "records with the goggles' recorder, losslessly, or both, by the Record button, a radio switch (Betaflight AUX value in the OSD) or at the first picture",
-    "moves the panel's pixel clock slightly (off by default) and puts it back",
+    "moves the panel's pixel clock slightly (on by default) and puts it back",
     "opens the last channel after power-on (can be turned off)",
     "adds OPENOFDM to Select Aircraft, a channel selector to Apps and a status row to Home"
   ],

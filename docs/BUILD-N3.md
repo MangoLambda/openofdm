@@ -13,7 +13,7 @@ the goggles. For the Goggles 3 (`zv902`) see [INSTALL.md](INSTALL.md).
 | Android NDK | r25 or newer (tested: 28.2.13676358) | builds the goggles programs |
 | Git | any | two checkouts, below |
 | tinkerglass with N3 support | commit `79b643f` (pull request #285, `v0.4.0-170`) | the plain `v0.4.0` tag has no `zv300` platform |
-| OpenOFDM | branch `n3` of `fpvdangy/dji-goggles-3-dangy-ofdm` | the N3 work |
+| OpenOFDM | branch `n3` of `OpenOFDM/openofdm` | the N3 work |
 | Python 3 | 3.10 or newer | only for the offline checks |
 
 The commands below are for Windows PowerShell. On Mac or Linux use `./tg` instead of `./tg.cmd` and
@@ -34,7 +34,7 @@ pnpm install
 cd ..
 
 # OpenOFDM, branch n3
-git clone --branch n3 https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm
+git clone --branch n3 https://github.com/OpenOFDM/openofdm
 ```
 
 - Later updates: `git pull` in the OpenOFDM folder. Leave tinkerglass on `79b643f` unless a newer N3 commit is needed.
@@ -46,7 +46,7 @@ From the tinkerglass folder:
 
 ```powershell
 $env:ANDROID_NDK_HOME = 'C:\path\to\android-sdk\ndk\28.2.13676358'
-./tg.cmd dev pack --dir=../dji-goggles-3-dangy-ofdm --platform=zv300
+./tg.cmd dev pack --dir=../openofdm --platform=zv300
 ```
 
 - Output: `out\tinkerglass-mod-zv300.zip` in the tinkerglass folder.

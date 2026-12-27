@@ -54,7 +54,7 @@ The mod is also in tinkerglass' own catalog, marked *untrusted*: built by our Gi
 
 ## A. The ready-made download
 
-Each [release](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/releases) has `tinkerglass-mod.zip` for the Goggles 3 and `tinkerglass-mod-zv300.zip` for the N3. Install one on <https://openofdm.org/install> with **File**, or in the catalog app above with untrusted mods on.
+Each [release](https://github.com/OpenOFDM/openofdm/releases) has `tinkerglass-mod.zip` for the Goggles 3 and `tinkerglass-mod-zv300.zip` for the N3. Install one on <https://openofdm.org/install> with **File**, or in the catalog app above with untrusted mods on.
 
 The released tinkerglass 0.4.0 cannot take these files.
 
@@ -64,12 +64,12 @@ The released tinkerglass 0.4.0 cannot take these files.
 
 ```sh
 git clone https://github.com/tinkerglass-org/tinkerglass
-git clone https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm
+git clone https://github.com/OpenOFDM/openofdm
 cd tinkerglass
 git checkout 52e7838
 pnpm install
 ./tg doctor            # says what is missing
-./tg dev pack --dir=../dji-goggles-3-dangy-ofdm
+./tg dev pack --dir=../openofdm
 ```
 
 This writes `out/tinkerglass-mod.zip` for the Goggles 3 and `out/tinkerglass-mod-zv300.zip` for the N3. Install the zip as in **A**.
@@ -85,7 +85,7 @@ The next version before its release, for testers. Choose **dev** on <https://ope
 For the newest state build it as in **B**, but get the sources with:
 
 ```sh
-git clone --branch dev https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm
+git clone --branch dev https://github.com/OpenOFDM/openofdm
 ```
 
 ## Use
@@ -117,7 +117,7 @@ More answers: <https://openofdm.org/help>.
 adb shell cat /data/tinkerglass/run/open_ofdm/open_ofdm.log   # the mod's own log
 ```
 
-Look through a log before you post it. Ask on [Discord](https://discord.gg/6zQ3ApQqKN) or in an [issue](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/issues) with: goggles firmware, VTX, camera, video mode, channel, the settings you changed and what you saw.
+Look through a log before you post it. Ask on [Discord](https://discord.gg/6zQ3ApQqKN) or in an [issue](https://github.com/OpenOFDM/openofdm/issues) with: goggles firmware, VTX, camera, video mode, channel, the settings you changed and what you saw.
 
 ## Remove it, back to stock
 

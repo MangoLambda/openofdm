@@ -117,4 +117,4 @@ The viewer build date identifies when the code was compiled.
 - The log `open_ofdm.log`: save it on <https://openofdm.org/logs>, or read it on the goggles under **More → tinkerglass → Logs → OpenOFDM**. Look through it before you send it
 - What you saw yourself: breakup, freezes, delay, anything strange
 
-Post it on [Discord](https://discord.gg/6zQ3ApQqKN) or as an [issue](https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/issues). "It did not work" helps too.
+Post it on [Discord](https://discord.gg/6zQ3ApQqKN) or as an [issue](https://github.com/OpenOFDM/openofdm/issues). "It did not work" helps too.

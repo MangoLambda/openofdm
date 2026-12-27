@@ -24,7 +24,7 @@ Full guide: [docs/INSTALL.md](docs/INSTALL.md).
 
 ```sh
 git clone --branch v0.4.0 https://github.com/tinkerglass-org/tinkerglass && cd tinkerglass
-git clone https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm mods/open_ofdm
+git clone https://github.com/OpenOFDM/openofdm mods/open_ofdm
 pnpm install && ./tg doctor
 ./tg dev build --experimental
 ./tg dev push open_ofdm --experimental        # RAM only; a restart removes it

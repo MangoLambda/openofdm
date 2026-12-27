@@ -3,12 +3,12 @@
 All notable changes to OpenOFDM. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions marked `-experimental` are test builds: fly them only where losing the picture is safe.
 
-## [Unreleased]
+## [v0.2.4] – recordings on the goggles, settings in tabs, choose your antennas (not released yet)
 
 ### DJI's menu over a recording
 
-- **Fixed: DJI's menu stood over the video** when Recordings was opened through *More > tinkerglass > Mods*. It is hidden while
-  a recording plays and is back afterwards. DJI's warnings still show.
+- **Not solved yet: DJI's menu can stand over the video** when Recordings was opened through *More > tinkerglass > Mods*. A first
+  fix is in, but the menu still shows on real goggles.
 
 ### Betaflight's font is the default
 
@@ -439,5 +439,5 @@ First release. Needs DJI Goggles 3 on firmware 01.00.1600 and tinkerglass v0.4.0
   the bench and camera, compare only numbers from the same setup.
 - Panel at camera rate, Write into the shown picture, and settings marked "simulated" or "not flown" are for testing.
 
-[v0.2.1]: https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/releases/tag/v0.2.1
-[v0.2.0-experimental]: https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/releases/tag/v0.2.0-experimental
+[v0.2.1]: https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.1
+[v0.2.0-experimental]: https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.0-experimental

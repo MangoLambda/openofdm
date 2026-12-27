@@ -4,6 +4,10 @@
 
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/6zQ3ApQqKN)
 
+<a href="https://openofdm.org"><img src="docs/media/readme/flight.jpg" alt="A city at dusk from the drone, recorded with OpenOFDM on DJI Goggles 3"></a>
+
+*A real flight, recorded with OpenOFDM on Goggles 3.*
+
 ### [▶ Install from your browser: openofdm.org](https://openofdm.org)
 
 [Recordings to MP4](https://openofdm.org/recordings) · [Flight log](https://openofdm.org/logs) · [Settings](https://openofdm.org/settings) · [Radio](https://openofdm.org/lab) · [Help](https://openofdm.org/help)
@@ -30,8 +34,9 @@ It runs in your browser and uploads none of your files. No goggles? **Try the de
 
 | | |
 |---|---|
-| <img src="docs/media/readme/channels.png" alt="The channel list"> | <img src="docs/media/readme/recordings.jpg" alt="The Recordings page"> |
-| <img src="docs/media/readme/picture.png" alt="The Picture page"> | <img src="docs/media/readme/osd.png" alt="The OSD page"> |
+| <img src="docs/media/readme/channels.png" alt="The channel list"> | <img src="docs/media/readme/antennas.png" alt="Settings in tabs, with the antenna choice"> |
+| <img src="docs/media/readme/recordings.jpg" alt="The Recordings page"> | <img src="docs/media/readme/player.jpg" alt="Playing a recording"> |
+| <img src="docs/media/readme/picture.png" alt="The Picture page"> | <img src="docs/media/readme/osd.png" alt="The OSD page with Betaflight's symbols"> |
 
 ## What you need
 
@@ -72,7 +77,7 @@ Press **Record** while you watch (**OK** on the N3). It takes about 620 MB a min
 
 ## What's new in v0.2.4
 
-*In testing on the `dev` branch. The catalog still has v0.2.3. To try it, choose **dev** on the website (may be older than this list) or [build it](docs/INSTALL.md#c-try-the-dev-branch).*
+*Not released yet. The catalog still has v0.2.3. To try it, choose **dev** on the website (may be older than this list) or [build it](docs/INSTALL.md#c-try-the-dev-branch).*
 
 - **New pages:** Recordings, OSD, Picture, and all settings in tabs.
 - **Choose your antennas** (Goggles 3, DSP engine): left and right, fold-out or forehead, with a picture. Range not compared yet. Set **Settings → More → Advanced settings** to `Advanced`, then open **Radio → Antennas**.
@@ -80,7 +85,7 @@ Press **Record** while you watch (**OK** on the N3). It takes about 620 MB a min
 - **From OpenOFDM to Analog** without a restart.
 - **Panel follows the camera** (Goggles 3), so the delay does not grow. Bench tested, not flown.
 - **Goggles N3:** finds a weak signal again after a loss.
-- **For testers**, with Advanced settings only: IQ recorder (Goggles 3), IQ stream, engines 16-bit, race and ultra.
+- **For testers**, with Advanced settings only: IQ recorder (Goggles 3), IQ stream and a 16-bit engine.
 
 All changes: [CHANGELOG.md](CHANGELOG.md)
 
@@ -99,7 +104,7 @@ All changes: [CHANGELOG.md](CHANGELOG.md)
 
 **Contributors**
 
-- **[Spacebug](https://github.com/SpaceBug199)**: the big latency improvements: the engines *DSP race* and *DSP ultra* ([#17](https://github.com/OpenOFDM/openofdm/pull/17), [#21](https://github.com/OpenOFDM/openofdm/pull/21), [#22](https://github.com/OpenOFDM/openofdm/pull/22)), and the benches that measure them, [early HDZero video on Goggles 3](https://www.reddit.com/r/hackg3/comments/1ym4q04/), radio and panel fixes ([#1](https://github.com/OpenOFDM/openofdm/pull/1)), IQ stream and tester logs ([#13](https://github.com/OpenOFDM/openofdm/pull/13), [#18](https://github.com/OpenOFDM/openofdm/pull/18), [#23](https://github.com/OpenOFDM/openofdm/pull/23)).
+- **[Spacebug](https://github.com/SpaceBug199)**: the big latency improvements ([#17](https://github.com/OpenOFDM/openofdm/pull/17), [#21](https://github.com/OpenOFDM/openofdm/pull/21), [#22](https://github.com/OpenOFDM/openofdm/pull/22)), and the benches that measure them, [early HDZero video on Goggles 3](https://www.reddit.com/r/hackg3/comments/1ym4q04/), radio and panel fixes ([#1](https://github.com/OpenOFDM/openofdm/pull/1)), IQ stream and tester logs ([#13](https://github.com/OpenOFDM/openofdm/pull/13), [#18](https://github.com/OpenOFDM/openofdm/pull/18), [#23](https://github.com/OpenOFDM/openofdm/pull/23)).
 - **[DoTheDIY](https://github.com/apoorv1in)**: the Goggles N3 port and its test flights ([#3](https://github.com/OpenOFDM/openofdm/pull/3), [#5](https://github.com/OpenOFDM/openofdm/pull/5), [#6](https://github.com/OpenOFDM/openofdm/pull/6), [#11](https://github.com/OpenOFDM/openofdm/pull/11), [#12](https://github.com/OpenOFDM/openofdm/pull/12)).
 - **[j4sper](https://github.com/j4sper-FPV)**: switch from Analog, display resync, menu and log improvements, website texts, a lot of testing on G3 and N3 ([#2](https://github.com/OpenOFDM/openofdm/pull/2), [#7](https://github.com/OpenOFDM/openofdm/pull/7), [#15](https://github.com/OpenOFDM/openofdm/pull/15), [#16](https://github.com/OpenOFDM/openofdm/pull/16)).
 - **[koorya](https://github.com/koorya)**: found the panel's clock drift and brought the Analog mod's clock sync to OpenOFDM, [latency measurements](https://lab.kdf.kz/).

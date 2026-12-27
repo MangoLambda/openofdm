@@ -48,7 +48,7 @@ To open in [tinkerglass-org/tinkerglass-mods](https://github.com/tinkerglass-org
 
 **Title:** New mod: open_ofdm v0.2.4 *(id as agreed)*
 
-**Release:** `https://github.com/fpvdangy/dji-goggles-3-dangy-ofdm/releases/tag/v0.2.4`
+**Release:** `https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4`
 
 **What the mod does:**
 Receives 5.8 GHz OFDM digital FPV video (HDZero-compatible, 720p60 tested) with the Goggles 3's own radio, no extra hardware. Two reception engines: DSP (on the radio chip, 4 antennas, the default) and E3T (on the main processor), and test versions of DSP. Shows the flight controller's OSD, records without loss or with the goggles' recorder, and gives the DJI radio back on exit. Alpha.
