@@ -1294,6 +1294,26 @@ class CevaSim:
                     self._exec_vb_alu(name, va, vb, vd, pc)
                     return i + 2
 
+            # VA.vsqax / VA.vsqacx: only the N3 forms with measured low words.
+            # Reuse the VA scoreboard rules. These tests did not measure latency.
+            if (v_np == 0xAF78 and w1 in (0x007B, 0x087B, 0x107A, 0x187B, 0x487B, 0x5079)) or (
+                v_np == 0xAFA1 and w1 in (0xC900, 0xCA01)
+            ):
+                accumulate = v_np == 0xAFA1
+                va = (w1 >> 8) & 0xF if accumulate else w1 >> 11
+                vd = 12 + (w1 & 3) if accumulate else w1 & 0xF
+                self._check_read(f"v{va}", pc, "va")
+                if accumulate:
+                    self._check_read(f"v{vd}", pc, "va")
+                result = []
+                for j, x in enumerate(self.vreg[va]):
+                    re, im = _s16(x), _s16(x >> 16)
+                    seed = self.vreg[vd][j] if accumulate else 0
+                    result.append((seed + re * re + im * im) & M32)
+                self.vreg[vd] = result
+                self._record_write(f"v{vd}", pc, "va")
+                return i + 2
+
             # VB.vshiftw{8op,ar|lg} (16-bit halfword lanes)
             if v_np == 0xBFDA and (w1 & 0x801E) == 0x001C:
                 va = (w1 >> 5) & 0xF
@@ -1834,7 +1854,45 @@ def cmd_selftest() -> int:
         assert sim_w3.read_u32(0x3300 + 4 * k) == exp_dif
         assert sim_w3.read_u32(0x3380 + 4 * k) == exp_mpy
 
-    print("[ok] ceva_sim selftest PASSED (scalar, modg, bkrep, LAT+3, 16-wide SIMD, vmpyxp, VLIW, vu0/vu1, vshiftw, hazards)!")
+    # N3 01.00.0900 low-word observations, first energy and accumulate trials:
+    # https://github.com/MangoLambda/xc-dsp-toolbox/blob/168fdb5bdfa47b044ca59e036aa7164e3c58f459/findings/n3/receiver-trials.jsonl
+    iq = [0x80008000, 0x7FFF8000, 0x00030004, 0xFFFDFFFC, 0xFFFEFFFF, 0x7FFF0001, 0x80010002, 0x00008000,
+          0x1FCD8F95, 0x1D244CF0, 0x87DCD6F6, 0x1A0FF8F9, 0x65DD2E7F, 0x05793D15, 0x346EF165, 0x9EAEF9C2]
+    old = [3, 0x7FFFFFF0, 0xFFFFFFF7, 0x8000000A, 0x8CE9DBF9, 0x6280E176, 0xD627B1F5, 0x56FCAFB3,
+           0x11B84FCE, 0x5C4E5C65, 0x342866A4, 0xD0142146, 0x65604EDC, 0x9ED80A93, 0x494D3ACE, 0x159FF21E]
+    energy = [0x80000000, 0x7FFF0001, 25, 25, 5, 0x3FFF0002, 0x3FFF0005, 0x40000000,
+              0x355116E2, 0x1A708E10, 0x3EF5F974, 0x02D86F12, 0x30FA03CA, 0x0EB0F6EA, 0x0B92311D, 0x25263548]
+    total = [0x80000003, 0xFFFEFFF1, 0x10, 0x80000023, 0x8CE9DBFE, 0xA27FE178, 0x1626B1FA, 0x96FCAFB3,
+             0x470966B0, 0x76BEEA75, 0x731E6018, 0xD2EC9058, 0x965A52A6, 0xAD89017D, 0x54DF6BEB, 0x3AC62766]
+    for src, dst in ((0, 11), (1, 11), (2, 10), (3, 11), (9, 11), (10, 9), (9, 12), (10, 13)):
+        op = asm_mod.enc_va_vsqax(src, dst) if dst < 12 else asm_mod.enc_va_vsqacx(src, dst)
+        sim = CevaSim(op)
+        sim.vreg[src], sim.vreg[dst] = iq.copy(), old.copy()
+        sim.run()
+        assert sim.vreg[dst] == (energy if dst < 12 else total)
+        assert sim.vreg[src] == iq
+
+    # Exercise both members of the measured power + streaming load pairing.
+    sim = CevaSim(asm_mod.bundle_vliw([
+        asm_mod.enc_vlddw(3, 3, unit=1, imm=64), asm_mod.enc_va_vsqax(2, 10),
+    ], pc=0))
+    sim.vreg[2] = iq.copy()
+    sim.stride0, sim.sc[3] = 0x0C, 0x1000
+    for j, word in enumerate(old):
+        sim.write_u32(0x1000 + 4 * j, word)
+    sim.run()
+    assert sim.pkt == 1 and sim.vreg[10] == energy
+    assert sim.vreg[3] == old and sim.sc[3] == 0x1040
+
+    # Repeated accumulation must consult the scoreboard for the old vo0.
+    try:
+        CevaSim(asm_mod.enc_va_vsqacx(9, 12) * 2).run()
+    except TimingHazard:
+        pass
+    else:
+        raise AssertionError("missing VA.vsqacx accumulator hazard")
+
+    print("[ok] ceva_sim selftest PASSED (scalar, modg, bkrep, LAT+3, 16-wide SIMD, vmpyxp, IQ power, VLIW, vu0/vu1, vshiftw, hazards)!")
     return 0
 
 
